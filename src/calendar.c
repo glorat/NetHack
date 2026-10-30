@@ -3,6 +3,7 @@
 /*-Copyright (c) Michael Allison, 2007. */
 /* Copyright (c) Robert Patrick Rankin, 1991                      */
 /* NetHack may be freely redistributed.  See license for details. */
+/* Modified for nethack-web by Kevin Tam from 2026-10-30; the history of the "web" branch of glorat/NetHack gives each change and its date. */
 
 #include "hack.h"
 
@@ -28,13 +29,23 @@
 
 staticfn struct tm *getlt(void);
 
+#if defined(SHIM_GRAPHICS) && defined(__EMSCRIPTEN__)
+extern unsigned long shim_now(void);
+#endif
+
 time_t
 getnow(void)
 {
+#if defined(SHIM_GRAPHICS) && defined(__EMSCRIPTEN__)
+    /* the page decides the time, as it may come from somewhere other than
+       the browser's clock */
+    return (time_t) shim_now();
+#else
     time_t datetime = 0;
 
     (void) time((TIME_type) &datetime);
     return datetime;
+#endif
 }
 
 staticfn struct tm *
