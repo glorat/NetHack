@@ -2,6 +2,7 @@
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Derek S. Ray, 2015. */
 /* NetHack may be freely redistributed.  See license for details. */
+/* Modified for nethack-web by Kevin Tam from 2026-10-30; the history of the "web" branch of glorat/NetHack gives each change and its date. */
 
 /* Contains code for 'd', 'D' (drop), '>', '<' (up, down) */
 
@@ -1375,13 +1376,21 @@ void
 save_currentstate(void)
 {
     NHFILE *nhfp;
+    struct monst *hitmon = svc.context.polearm.hitmon;
+
+    /* saving without freeing leaves these pointers for restore to relink
+       by id, as a full save's freeing of the monsters would */
+    u.ustuck_mid = u.ustuck ? u.ustuck->m_id : 0;
+    u.usteed_mid = u.usteed ? u.usteed->m_id : 0;
+    svc.context.polearm.m_id = hitmon ? hitmon->m_id : 0;
+    svc.context.polearm.hitmon = (struct monst *) 0;
 
     program_state.in_checkpoint++;
     if (flags.ins_chkpt) {
         /* write out just-attained level, with pets and everything */
         nhfp = currentlevel_rewrite();
         if (!nhfp)
-            return;
+            goto done;
         if (nhfp->structlevel)
             bufon(nhfp->fd);
         nhfp->mode = WRITING;
@@ -1391,7 +1400,10 @@ save_currentstate(void)
 
     /* write out non-level state */
     savestateinlock();
+ done:
     program_state.in_checkpoint--;
+    u.ustuck_mid = u.usteed_mid = 0;
+    svc.context.polearm.hitmon = hitmon;
 }
 #endif
 
