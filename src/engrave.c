@@ -2,6 +2,7 @@
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
 /* NetHack may be freely redistributed.  See license for details. */
+/* Modified for nethack-web by Kevin Tam from 2026-10-30; the history of the "web" branch of glorat/NetHack gives each change and its date. */
 
 #include "hack.h"
 
@@ -1558,6 +1559,9 @@ save_engravings(NHFILE *nhfp)
         ep2 = ep->nxt_engr;
         if (ep->engr_alloc
             && ep->engr_txt[actual_text][0] && update_file(nhfp)) {
+            char *txt[text_states];
+
+            (void) memcpy(txt, ep->engr_txt, sizeof txt);
             engr_alloc = (unsigned) ep->engr_alloc;
             szeach = ep->engr_szeach;
             Sfo_unsigned(nhfp, &engr_alloc, "engraving-engr_alloc");
@@ -1568,6 +1572,8 @@ save_engravings(NHFILE *nhfp)
             Sfo_char(nhfp, ep->engr_txt[actual_text], "engraving-actual_text", szeach);
             Sfo_char(nhfp, ep->engr_txt[remembered_text], "engraving-remembered_text", szeach);
             Sfo_char(nhfp, ep->engr_txt[pristine_text], "engraving-pristine_text", szeach);
+            /* a checkpoint carries on with the text as wiping left it */
+            (void) memcpy(ep->engr_txt, txt, sizeof txt);
         }
         if (release_data(nhfp))
             dealloc_engr(ep);
