@@ -56,6 +56,7 @@ static struct passwd *get_unix_pw(void);
 extern unsigned long shim_random_seed(void);
 extern void shim_nhuuid(char *, int);
 static void nhweb_default_menu_colors(void);
+static int nhweb_resuming = 0;
 #endif
 
 #ifdef __EMSCRIPTEN__
@@ -360,6 +361,10 @@ nhmain(int argc, char *argv[])
         wd_message();
     }
 
+#ifdef __EMSCRIPTEN__
+    /* recover_savefile() leaves in_self_recover set for its caller */
+    nhweb_resuming = !resuming ? 0 : program_state.in_self_recover ? 2 : 1;
+#endif
     /* moveloop() never returns but isn't flagged NORETURN */
     moveloop(resuming);
 
@@ -885,6 +890,10 @@ EMSCRIPTEN_KEEPALIVE void nhweb_choose(int, int, int, int);
 EMSCRIPTEN_KEEPALIVE const char *nhweb_describe(int, int);
 EMSCRIPTEN_KEEPALIVE int nhweb_map_marks(int, int, int, unsigned);
 EMSCRIPTEN_KEEPALIVE int nhweb_in_play(void);
+EMSCRIPTEN_KEEPALIVE int nhweb_game_over(void);
+EMSCRIPTEN_KEEPALIVE int nhweb_resumed(void);
+EMSCRIPTEN_KEEPALIVE int nhweb_restoring(void);
+EMSCRIPTEN_KEEPALIVE const char *nhweb_game_name(void);
 EMSCRIPTEN_KEEPALIVE long nhweb_moves(void);
 EMSCRIPTEN_KEEPALIVE unsigned long nhweb_condition_mask(int);
 EMSCRIPTEN_KEEPALIVE const char *nhweb_invent_letters(void);
@@ -1156,6 +1165,35 @@ int
 nhweb_in_play(void)
 {
     return program_state.in_moveloop && !program_state.gameover;
+}
+
+/* Whether the game has ended, as opposed to being saved */
+int
+nhweb_game_over(void)
+{
+    return program_state.gameover;
+}
+
+/* How play began: 0 a new game, 1 restored from a save, 2 recovered from
+   the files a game left unfinished */
+int
+nhweb_resumed(void)
+{
+    return nhweb_resuming;
+}
+
+/* Whether a save is being read back in */
+int
+nhweb_restoring(void)
+{
+    return program_state.restoring;
+}
+
+/* The name the game's own files go by, once the hero has a name */
+const char *
+nhweb_game_name(void)
+{
+    return gl.lock;
 }
 
 /* Marks the front end draws over a map square: 1 pet, 2 pile, 4 detected,
