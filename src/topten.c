@@ -2,6 +2,7 @@
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
 /* NetHack may be freely redistributed.  See license for details. */
+/* Modified for nethack-web by Kevin Tam from 2026-10-31; the history of the "web" branch of glorat/NetHack gives each change and its date. */
 
 #include "hack.h"
 #include "dlb.h"
@@ -1385,6 +1386,10 @@ get_rnd_toptenentry(void)
     struct toptenentry *tt;
     static struct toptenentry tt_buf;
 
+#ifdef __EMSCRIPTEN__
+    /* a recording can't replay a game that read the list, which it doesn't hold */
+    return NULL;
+#endif
     rfile = fopen_datafile(RECORD, "r", SCOREPREFIX);
     if (!rfile) {
         impossible("Cannot open record file!");
