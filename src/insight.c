@@ -1,6 +1,7 @@
 /* NetHack 5.0	insight.c	$NHDT-Date: 1777004419 2026/04/23 20:20:19 $  $NHDT-Branch: NetHack-3.7 $:$NHDT-Revision: 1.134 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /* NetHack may be freely redistributed.  See license for details. */
+/* Modified for nethack-web by Kevin Tam from 2026-11-03; the history of the "web" branch of glorat/NetHack gives each change and its date. */
 
 /*
  * Enlightenment and Conduct+Achievements and Vanquished+Extinct+Geno'd
@@ -2440,6 +2441,9 @@ record_achievement(schar achidx)
     if (repeat_achievement)
         return; /* already recorded, don't duplicate it */
     u.uachieved[i] = achidx;
+#ifdef __EMSCRIPTEN__
+    shim_game_event(NHWEB_EVENT_ACHIEVEMENT, achidx, 0L, svm.moves, "", "");
+#endif
 
     /* avoid livelog for achievements recorded during final disclosure:
        nudist and blind-from-birth; also ascension which is suppressed

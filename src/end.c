@@ -2,6 +2,7 @@
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
 /* NetHack may be freely redistributed.  See license for details. */
+/* Modified for nethack-web by Kevin Tam from 2026-11-03; the history of the "web" branch of glorat/NetHack gives each change and its date. */
 
 #define NEED_VARARGS /* comment line for pre-compiled headers */
 
@@ -1576,6 +1577,11 @@ really_done(int how)
      *  raw_prompt("--More--") (or "Press <return> to continue.") that
      *  topten() can call for !toptenwin before returning here.
      */
+#ifdef __EMSCRIPTEN__
+    nhweb_uevent_changes(FALSE);
+    shim_game_event(NHWEB_EVENT_END, encodeconduct(), nhweb_roleplay(),
+                    svm.moves, "", "");
+#endif
     if (have_windows && !iflags.toptenwin)
         exit_nhwindows((char *) 0), have_windows = FALSE;
     topten(how, endtime);

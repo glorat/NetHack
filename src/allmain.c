@@ -2,6 +2,7 @@
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
 /* NetHack may be freely redistributed.  See license for details. */
+/* Modified for nethack-web by Kevin Tam from 2026-11-03; the history of the "web" branch of glorat/NetHack gives each change and its date. */
 
 /* various code that was replicated in *main.c */
 
@@ -587,12 +588,18 @@ void
 moveloop(boolean resuming)
 {
     moveloop_preamble(resuming);
+#ifdef __EMSCRIPTEN__
+    nhweb_uevent_changes(TRUE);
+#endif
 
     if (!resuming)
         maybe_do_tutorial();
 
     for (;;) {
         moveloop_core();
+#ifdef __EMSCRIPTEN__
+        nhweb_uevent_changes(FALSE);
+#endif
     }
 }
 

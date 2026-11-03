@@ -2,6 +2,7 @@
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2018. */
 /* NetHack may be freely redistributed.  See license for details. */
+/* Modified for nethack-web by Kevin Tam from 2026-11-03; the history of the "web" branch of glorat/NetHack gives each change and its date. */
 
 #include "hack.h"
 
@@ -521,6 +522,11 @@ livelog_printf(long ll_type, const char *line, ...)
     va_end(the_args);
 
     gamelog_add(ll_type, svm.moves, gamelogbuf);
+#ifdef __EMSCRIPTEN__
+    /* here, not in gamelog_add(), which restoring a game calls again */
+    shim_game_event(NHWEB_EVENT_CHRONICLE, ll_type, 0L, svm.moves, line,
+                    gamelogbuf);
+#endif
     strNsubst(gamelogbuf, "\t", "_", 0);
     livelog_add(ll_type, gamelogbuf);
 }
