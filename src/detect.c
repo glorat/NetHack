@@ -2,6 +2,7 @@
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2018. */
 /* NetHack may be freely redistributed.  See license for details. */
+/* Modified for nethack-web by Kevin Tam from 2026-11-08; the history of the "web" branch of glorat/NetHack gives each change and its date. */
 
 /*
  * Detection routines, including crystal ball, magic mapping, and search
@@ -2348,6 +2349,19 @@ dump_map(void)
         putstr(0, 0, "");
 }
 #endif /* DUMPLOG */
+
+/* what #terrain's known map without monsters and objects shows at x,y,
+   for an interface to read without displaying it; unlike #terrain, a
+   view constrained by being underwater or swallowed stays constrained */
+int
+known_terrain_glyph(coordxy x, coordxy y)
+{
+    nhsym default_sym = svl.level.flags.arboreal ? S_tree : S_stone;
+
+    return reveal_terrain_getglyph(x, y, u.uswallow,
+                                   cmap_to_glyph(default_sym),
+                                   TER_MAP | TER_TRP);
+}
 
 /* idea from crawl; show known portion of map without any monsters,
    objects, or traps occluding the view of the underlying terrain;
