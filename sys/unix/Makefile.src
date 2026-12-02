@@ -902,7 +902,7 @@ $(HACK_H): $(CONFIG_H) ../include/align.h ../include/artilist.h \
 		../include/mcastu.h \
 		../include/mkroom.h ../include/monattk.h ../include/mondata.h \
 		../include/monflag.h ../include/monst.h ../include/monsters.h \
-		../include/nhlua.h ../include/obj.h ../include/objclass.h \
+		../include/nhlua.h ../include/nhwebfx.h ../include/obj.h ../include/objclass.h \
 		../include/objects.h ../include/permonst.h ../include/prop.h \
 		../include/quest.h ../include/rect.h ../include/region.h \
 		../include/rm.h ../include/savefile.h ../include/sfprocs.h \

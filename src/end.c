@@ -1583,6 +1583,7 @@ really_done(int how)
      *  topten() can call for !toptenwin before returning here.
      */
 #ifdef __EMSCRIPTEN__
+    nhweb_fx_flush();
     nhweb_uevent_changes(FALSE);
     shim_game_event(NHWEB_EVENT_END, encodeconduct(), nhweb_roleplay(),
                     svm.moves, "", "");

@@ -2232,6 +2232,7 @@ flush_screen(int cursor_on_u)
     if (program_state.done_hup)
         return;
 #endif
+    nhweb_fx_flush();
 
     /* get this done now, before we place the cursor on the hero */
     if (disp.botl || disp.botlx)

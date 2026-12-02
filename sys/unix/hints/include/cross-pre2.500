@@ -286,7 +286,7 @@ EMCC_LFLAGS += -s MODULARIZE
 EMCC_LFLAGS += -s EXPORTED_FUNCTIONS='["_main", "_shim_graphics_set_callback", "_repopulate_perminvent", "_malloc", "_free"]'
 EMCC_LFLAGS += -s EXPORTED_RUNTIME_METHODS='["cwrap", "ccall", "addFunction", \
 			"removeFunction", "UTF8ToString", "stringToUTF8", "getValue", \
-			"setValue", "ENV", "FS", "IDBFS"]'
+			"setValue", "ENV", "FS", "IDBFS", "HEAP32"]'
 EMCC_LFLAGS += -s ERROR_ON_UNDEFINED_SYMBOLS=0
 EMCC_LFLAGS += -s EXPORT_ES6=1
 EMCC_LFLAGS += -lidbfs.js
@@ -365,11 +365,11 @@ LUA_TARGET_CFLAGS = $(TARGET_CFLAGS)
 override TARGET_CXXFLAGS = $(TARGET_CFLAGS)
 override TARGET_LINK = $(TARGET_CC)
 override TARGET_LFLAGS= $(EMCC_LFLAGS)
-override SYSSRC = ../sys/libnh/libnhmain.c \
+override SYSSRC = ../sys/libnh/libnhmain.c ../sys/libnh/nhwebfx.c \
 		../sys/share/ioctl.c ../sys/share/unixtty.c \
 		../sys/unix/unixunix.c ../sys/unix/unixres.c \
 		../win/shim/winshim.c
-override SYSOBJ= $(TARGETPFX)libnhmain.o \
+override SYSOBJ= $(TARGETPFX)libnhmain.o $(TARGETPFX)nhwebfx.o \
 		$(TARGETPFX)ioctl.o $(TARGETPFX)unixtty.o \
 		$(TARGETPFX)unixunix.o $(TARGETPFX)unixres.o \
 		$(TARGETPFX)winshim.o

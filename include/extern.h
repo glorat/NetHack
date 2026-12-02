@@ -3275,7 +3275,10 @@ extern struct obj *tt_oname(struct obj *) NO_NNARGS;
 extern int tt_doppel(struct monst *) NONNULLARG1;
 extern long encodeconduct(void);
 
-/* ### web front end: win/shim/winshim.c, sys/libnh/libnhmain.c ### */
+/* ### web front end: win/shim/winshim.c, sys/libnh/libnhmain.c,
+       sys/libnh/nhwebfx.c ### */
+
+#include "nhwebfx.h"
 
 #ifdef __EMSCRIPTEN__
 enum nhweb_event {
@@ -3293,6 +3296,7 @@ enum nhweb_event {
 };
 extern void shim_game_event(int, long, long, long, const char *,
                             const char *);
+extern void shim_fx_events(const int *, int);
 extern void nhweb_uevent_changes(boolean);
 extern long nhweb_roleplay(void);
 extern void nhweb_final_events(void);
