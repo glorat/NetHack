@@ -602,10 +602,21 @@ mattacku(struct monst *mtmp)
                 Your("blow glances off %s %s.", s_suffix(mon_nam(mtmp)),
                      helm_simple_name(obj));
             } else {
-                if (3 + find_mac(mtmp) <= rnd(20)) {
+                int roll = rnd(20), dmg;
+
+                NHWEB_FX(attack, .defender = mtmp->m_id, .x = mtmp->mx,
+                         .y = mtmp->my, .roll = roll, .sides = 20,
+                         .tohit = 3 + find_mac(mtmp),
+                         .hit = roll < 3 + find_mac(mtmp), .seen = TRUE);
+                if (3 + find_mac(mtmp) <= roll) {
                     pline("%s is hit by a falling piercer (you)!",
                           Monnam(mtmp));
-                    if ((mtmp->mhp -= d(3, 6)) < 1)
+                    dmg = d(3, 6);
+                    mtmp->mhp -= dmg;
+                    NHWEB_FX(damage, .target = mtmp->m_id, .x = mtmp->mx,
+                             .y = mtmp->my, .amount = dmg,
+                             .seen = canspotmon(mtmp));
+                    if (mtmp->mhp < 1)
                         killed(mtmp);
                 } else
                     pline("%s is almost hit by a falling piercer (you)!",
@@ -2368,6 +2379,9 @@ mayberem(struct monst *mon,
 staticfn int
 assess_dmg(struct monst *mtmp, int tmp)
 {
+    if (tmp > 0)
+        NHWEB_FX(damage, .target = mtmp->m_id, .x = mtmp->mx, .y = mtmp->my,
+                 .amount = tmp, .seen = canspotmon(mtmp));
     if ((mtmp->mhp -= tmp) <= 0) {
         pline_mon(mtmp, "%s dies!", Monnam(mtmp));
         xkilled(mtmp, XKILL_NOMSG);

@@ -2475,6 +2475,10 @@ mhitm_ad_drli(
                     mdef->mhpmax = (int) mdef->m_lev + 1;
             }
             mdef->mhp -= mhm->damage;
+            if (mhm->damage > 0)
+                NHWEB_FX(damage, .target = mdef->m_id, .x = mdef->mx,
+                         .y = mdef->my, .amount = mhm->damage,
+                         .seen = canspotmon(mdef));
             /* !m_lev: level 0 monster is killed regardless of hit points
                rather than drop to level -1; note: some non-living creatures
                (golems, vortices) are subject to life-drain */
@@ -5796,7 +5800,12 @@ hmonas(struct monst *mon)
             tmp = find_roll_to_hit(mon, mattk->aatyp, (struct obj *) 0,
                                    &attknum, &armorpenalty);
             mon_maybe_unparalyze(mon);
-            if ((dhit = (tmp > rnd(20 + i)))) {
+            dieroll = rnd(20 + i);
+            dhit = (tmp > dieroll);
+            NHWEB_FX(attack, .defender = mon->m_id, .x = mon->mx,
+                     .y = mon->my, .roll = dieroll, .sides = 20 + i,
+                     .tohit = tmp, .hit = dhit, .seen = TRUE);
+            if (dhit) {
                 wakeup(mon, TRUE);
                 /* can't engulf unsolid creatures */
                 if (mon->data == &mons[PM_SHADE]) {

@@ -92,8 +92,11 @@ kickdmg(struct monst *mon, boolean clumsy)
     if (uarmf)
         dmg += uarmf->spe;
     dmg += u.udaminc; /* add ring(s) of increase damage */
-    if (dmg > 0)
+    if (dmg > 0) {
         mon->mhp -= dmg;
+        NHWEB_FX(damage, .target = mon->m_id, .x = mon->mx, .y = mon->my,
+                 .amount = dmg, .seen = canspotmon(mon));
+    }
     if (!DEADMONSTER(mon) && martial() && !bigmonst(mon->data) && !rn2(3)
         && mon->mcanmove && mon != u.ustuck && !mon->mtrapped) {
         /* see if the monster has a place to move into */
@@ -201,6 +204,9 @@ kick_monster(struct monst *mon, coordxy x, coordxy y)
                 continue;
 
             kickdieroll = rnd(20);
+            NHWEB_FX(attack, .defender = mon->m_id, .x = mon->mx,
+                     .y = mon->my, .roll = kickdieroll, .sides = 20,
+                     .tohit = tmp, .hit = tmp > kickdieroll, .seen = TRUE);
             specialdmg = special_dmgval(&gy.youmonst, mon, W_ARMF,
                                         (long *) 0);
             if (mon->data == &mons[PM_SHADE] && !specialdmg) {
