@@ -3110,6 +3110,8 @@ mondead(struct monst *mtmp)
     if (mtmp->isgd && !grddead(mtmp))
         return;
 
+    NHWEB_FX(death, .mon = mtmp->m_id, .species = monsndx(mtmp->data),
+             .x = mtmp->mx, .y = mtmp->my, .seen = canspotmon(mtmp));
     mptr = mtmp->data; /* save this for m_detach() */
     /* restore chameleon, lycanthropes to true form at death */
     if (ismnum(mtmp->cham)) {
