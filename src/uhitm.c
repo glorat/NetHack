@@ -711,7 +711,7 @@ hitum_cleave(
         mhit = (tmp > dieroll);
         NHWEB_FX(attack, .defender = mtmp->m_id, .x = mtmp->mx, .y = mtmp->my,
                  .roll = dieroll, .sides = 20, .tohit = tmp, .hit = mhit,
-                 .seen = TRUE);
+                 .seen = TRUE, .ax = u.ux, .ay = u.uy);
         gb.bhitpos.x = tx, gb.bhitpos.y = ty; /* normally set by do_attack() */
         gn.notonhead = (mtmp->mx != tx || mtmp->my != ty);
         (void) known_hitum(mtmp, uwep, &mhit, tmp, armorpenalty,
@@ -785,7 +785,7 @@ hitum(struct monst *mon, struct attack *uattk)
     mhit = (tmp > dieroll || u.uswallow);
     NHWEB_FX(attack, .defender = mon->m_id, .x = mon->mx, .y = mon->my,
              .roll = dieroll, .sides = 20, .tohit = tmp, .hit = mhit,
-             .seen = TRUE);
+             .seen = TRUE, .ax = u.ux, .ay = u.uy);
     if (tmp > dieroll)
         exercise(A_DEX, TRUE);
 
@@ -812,7 +812,7 @@ hitum(struct monst *mon, struct attack *uattk)
         mhit = (tmp > dieroll || u.uswallow);
         NHWEB_FX(attack, .defender = mon->m_id, .x = mon->mx, .y = mon->my,
                  .roll = dieroll, .sides = 20, .tohit = tmp, .hit = mhit,
-                 .seen = TRUE);
+                 .seen = TRUE, .ax = u.ux, .ay = u.uy);
         malive = known_hitum(mon, secondwep, &mhit, tmp, armorpenalty, uattk,
                              dieroll);
         /* second passive counter-attack only occurs if second attack hits */
@@ -5546,7 +5546,7 @@ hmonas(struct monst *mon)
             dhit = (tmp > dieroll || u.uswallow);
             NHWEB_FX(attack, .defender = mon->m_id, .x = mon->mx,
                      .y = mon->my, .roll = dieroll, .sides = 20, .tohit = tmp,
-                     .hit = dhit, .seen = TRUE);
+                     .hit = dhit, .seen = TRUE, .ax = u.ux, .ay = u.uy);
             if (multi_weap > 1)
                 ++gt.twohits;
             /* caller must set gb.bhitpos */
@@ -5599,7 +5599,7 @@ hmonas(struct monst *mon)
             dhit = (tmp > dieroll || u.uswallow);
             NHWEB_FX(attack, .defender = mon->m_id, .x = mon->mx,
                      .y = mon->my, .roll = dieroll, .sides = 20, .tohit = tmp,
-                     .hit = dhit, .seen = TRUE);
+                     .hit = dhit, .seen = TRUE, .ax = u.ux, .ay = u.uy);
             if (dhit) {
                 int compat, specialdmg;
                 long silverhit = 0L;
@@ -5804,7 +5804,8 @@ hmonas(struct monst *mon)
             dhit = (tmp > dieroll);
             NHWEB_FX(attack, .defender = mon->m_id, .x = mon->mx,
                      .y = mon->my, .roll = dieroll, .sides = 20 + i,
-                     .tohit = tmp, .hit = dhit, .seen = TRUE);
+                     .tohit = tmp, .hit = dhit, .seen = TRUE,
+                     .ax = u.ux, .ay = u.uy);
             if (dhit) {
                 wakeup(mon, TRUE);
                 /* can't engulf unsolid creatures */

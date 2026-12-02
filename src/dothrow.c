@@ -2193,7 +2193,8 @@ thitmonst(
 
         NHWEB_FX(attack, .defender = mon->m_id, .x = mon->mx, .y = mon->my,
                  .roll = dieroll, .sides = 20, .tohit = tmp + 1,
-                 .hit = tmp >= dieroll, .seen = TRUE);
+                 .hit = tmp >= dieroll, .seen = TRUE,
+                 .ax = u.ux, .ay = u.uy, .ranged = TRUE);
         if (tmp >= dieroll) {
             boolean wasthrown = (gt.thrownobj != 0),
                     /* remember weapon attribute; hmon() might destroy obj */

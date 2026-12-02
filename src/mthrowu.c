@@ -108,7 +108,8 @@ thitu(
     NHWEB_FX(attack, .attacker = gm.marcher ? (int) gm.marcher->m_id : -1,
              .x = u.ux, .y = u.uy, .roll = dieroll, .sides = 20,
              .tohit = u.uac + tlev, .hit = dieroll < u.uac + tlev,
-             .seen = TRUE);
+             .seen = TRUE, .ax = gm.marcher ? gm.marcher->mx : 0,
+             .ay = gm.marcher ? gm.marcher->my : 0, .ranged = TRUE);
     if (u.uac + tlev <= dieroll) {
         ++gm.mesg_given;
         if (Blind || !flags.verbose) {
@@ -357,7 +358,9 @@ ohitmon(
     NHWEB_FX(attack, .attacker = gm.marcher ? (int) gm.marcher->m_id : -1,
              .defender = mtmp->m_id, .x = mtmp->mx, .y = mtmp->my,
              .roll = dieroll, .sides = 20, .tohit = tmp + 1,
-             .hit = dieroll <= tmp, .seen = canspotmon(mtmp));
+             .hit = dieroll <= tmp, .seen = canspotmon(mtmp),
+             .ax = gm.marcher ? gm.marcher->mx : 0,
+             .ay = gm.marcher ? gm.marcher->my : 0, .ranged = TRUE);
     if (tmp < dieroll) {
         if (!ismimic) {
             if (vis)

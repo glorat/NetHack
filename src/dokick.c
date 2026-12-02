@@ -206,7 +206,8 @@ kick_monster(struct monst *mon, coordxy x, coordxy y)
             kickdieroll = rnd(20);
             NHWEB_FX(attack, .defender = mon->m_id, .x = mon->mx,
                      .y = mon->my, .roll = kickdieroll, .sides = 20,
-                     .tohit = tmp, .hit = tmp > kickdieroll, .seen = TRUE);
+                     .tohit = tmp, .hit = tmp > kickdieroll, .seen = TRUE,
+                     .ax = u.ux, .ay = u.uy);
             specialdmg = special_dmgval(&gy.youmonst, mon, W_ARMF,
                                         (long *) 0);
             if (mon->data == &mons[PM_SHADE] && !specialdmg) {

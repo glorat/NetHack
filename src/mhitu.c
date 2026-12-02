@@ -608,7 +608,8 @@ mattacku(struct monst *mtmp)
                 NHWEB_FX(attack, .defender = mtmp->m_id, .x = mtmp->mx,
                          .y = mtmp->my, .roll = 21 - roll, .sides = 20,
                          .tohit = 19 - find_mac(mtmp),
-                         .hit = 3 + find_mac(mtmp) <= roll, .seen = TRUE);
+                         .hit = 3 + find_mac(mtmp) <= roll, .seen = TRUE,
+                         .ax = u.ux, .ay = u.uy);
                 if (3 + find_mac(mtmp) <= roll) {
                     pline("%s is hit by a falling piercer (you)!",
                           Monnam(mtmp));
@@ -819,7 +820,8 @@ mattacku(struct monst *mtmp)
                     j = rnd(20 + i);
                     NHWEB_FX(attack, .attacker = mtmp->m_id, .x = u.ux,
                              .y = u.uy, .roll = j, .sides = 20 + i,
-                             .tohit = tmp, .hit = tmp > j, .seen = TRUE);
+                             .tohit = tmp, .hit = tmp > j, .seen = TRUE,
+                             .ax = mtmp->mx, .ay = mtmp->my);
                     if (tmp > j) {
                         if (unsolid(gy.youmonst.data)
                             && failed_grab(mtmp, &gy.youmonst, mattk))
@@ -865,7 +867,8 @@ mattacku(struct monst *mtmp)
                         j = rnd(20 + i);
                         NHWEB_FX(attack, .attacker = mtmp->m_id, .x = u.ux,
                                  .y = u.uy, .roll = j, .sides = 20 + i,
-                                 .tohit = tmp, .hit = tmp > j, .seen = TRUE);
+                                 .tohit = tmp, .hit = tmp > j, .seen = TRUE,
+                                 .ax = mtmp->mx, .ay = mtmp->my);
                     }
                     if (u.uswallow || (!mtmp->mspec_used && tmp > j)) {
                         /* force swallowing monster to be displayed
@@ -934,7 +937,8 @@ mattacku(struct monst *mtmp)
                     j = gm.mhitu_dieroll = rnd(20 + i);
                     NHWEB_FX(attack, .attacker = mtmp->m_id, .x = u.ux,
                              .y = u.uy, .roll = j, .sides = 20 + i,
-                             .tohit = tmp, .hit = tmp > j, .seen = TRUE);
+                             .tohit = tmp, .hit = tmp > j, .seen = TRUE,
+                             .ax = mtmp->mx, .ay = mtmp->my);
                     if (tmp > j)
                         sum[i] = hitmu(mtmp, mattk);
                     else

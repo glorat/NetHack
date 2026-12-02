@@ -21,7 +21,8 @@
  *
  * attack: a to-hit roll against the creature at x, y; it hits when
  *   roll < tohit, or regardless when engulfed, so hit is the outcome;
- *   seen if the hero attacked or could spot the defender.
+ *   seen if the hero attacked or could spot the defender; ax, ay is the
+ *   attacker's square, 0 if not known, and ranged a missile's.
  * damage: the creature at x, y lost amount hit points; seen if the hero
  *   could spot it.
  * death: a monster died, after any life-saving; seen if the hero could spot
@@ -34,7 +35,7 @@
 #define NHWEB_FX_EVENTS(E, F) \
     E(attack, F(attacker, mon) F(defender, mon) F(x, coord) F(y, coord) \
               F(roll, int) F(sides, int) F(tohit, int) F(hit, bool) \
-              F(seen, bool)) \
+              F(seen, bool) F(ax, coord) F(ay, coord) F(ranged, bool)) \
     E(damage, F(target, mon) F(x, coord) F(y, coord) F(amount, int) \
               F(seen, bool)) \
     E(death, F(mon, mon) F(species, species) F(x, coord) F(y, coord) \

@@ -444,7 +444,8 @@ mattackm(
             NHWEB_FX(attack, .attacker = magr->m_id, .defender = mdef->m_id,
                      .x = mdef->mx, .y = mdef->my, .roll = dieroll,
                      .sides = 20 + i, .tohit = tmp, .hit = strike,
-                     .seen = canspotmon(mdef));
+                     .seen = canspotmon(mdef),
+                     .ax = magr->mx, .ay = magr->my);
             /* KMH -- don't accumulate to-hit bonuses */
             if (mwep)
                 tmp -= hitval(mwep, mdef);
@@ -536,7 +537,8 @@ mattackm(
                 NHWEB_FX(attack, .attacker = magr->m_id,
                          .defender = mdef->m_id, .x = mdef->mx, .y = mdef->my,
                          .roll = dieroll, .sides = 20 + i, .tohit = tmp,
-                         .hit = strike, .seen = canspotmon(mdef));
+                         .hit = strike, .seen = canspotmon(mdef),
+                         .ax = magr->mx, .ay = magr->my);
                 if (!strike)
                     missmm(magr, mdef, mattk);
                 else if (failed_grab(magr, mdef, mattk))
