@@ -441,6 +441,10 @@ mattackm(
             }
             dieroll = rnd(20 + i);
             strike = (tmp > dieroll);
+            NHWEB_FX(attack, .attacker = magr->m_id, .defender = mdef->m_id,
+                     .x = mdef->mx, .y = mdef->my, .roll = dieroll,
+                     .sides = 20 + i, .tohit = tmp, .hit = strike,
+                     .seen = canspotmon(mdef));
             /* KMH -- don't accumulate to-hit bonuses */
             if (mwep)
                 tmp -= hitval(mwep, mdef);
@@ -526,13 +530,19 @@ mattackm(
             /* Engulfing attacks are directed at the hero if possible. -dlc */
             if (engulfing_u(magr)) {
                 strike = 0;
-            } else if ((strike = (tmp > rnd(20 + i))) != 0) {
-                if (failed_grab(magr, mdef, mattk))
+            } else {
+                dieroll = rnd(20 + i);
+                strike = (tmp > dieroll);
+                NHWEB_FX(attack, .attacker = magr->m_id,
+                         .defender = mdef->m_id, .x = mdef->mx, .y = mdef->my,
+                         .roll = dieroll, .sides = 20 + i, .tohit = tmp,
+                         .hit = strike, .seen = canspotmon(mdef));
+                if (!strike)
+                    missmm(magr, mdef, mattk);
+                else if (failed_grab(magr, mdef, mattk))
                     strike = 0; /* purple worm can't swallow unsolid mons */
                 else
                     res[i] = gulpmm(magr, mdef, mattk);
-            } else {
-                missmm(magr, mdef, mattk);
             }
             break;
 
@@ -1072,6 +1082,9 @@ mdamagem(
         return mhm.hitflags;
 
     mdef->mhp -= mhm.damage;
+    if (mhm.damage > 0)
+        NHWEB_FX(damage, .target = mdef->m_id, .x = mdef->mx, .y = mdef->my,
+                 .amount = mhm.damage, .seen = canspotmon(mdef));
     if (mdef->mhp < 1) {
         if (m_at(mdef->mx, mdef->my) == magr) { /* see gulpmm() */
             remove_monster(mdef->mx, mdef->my);
@@ -1165,6 +1178,9 @@ mon_poly(struct monst *magr, struct monst *mdef, int dmg)
 
             dmg += (mdef->mhpmax + 1) / 2;
             mdef->mhp -= dmg;
+            NHWEB_FX(damage, .target = mdef->m_id, .x = mdef->mx,
+                     .y = mdef->my, .amount = dmg,
+                     .seen = canspotmon(mdef));
             dmg = 0;
             if (DEADMONSTER(mdef)) {
                 if (magr == &gy.youmonst)
@@ -1450,6 +1466,9 @@ passivemm(
         tmp = 0;
 
  assess_dmg:
+    if (tmp > 0)
+        NHWEB_FX(damage, .target = magr->m_id, .x = magr->mx, .y = magr->my,
+                 .amount = tmp, .seen = canspotmon(magr));
     if ((magr->mhp -= tmp) <= 0) {
         monkilled(magr, "", (int) mddat->mattk[i].adtyp);
         return (mdead | mhit | M_ATTK_AGR_DIED);
