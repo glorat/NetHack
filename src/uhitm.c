@@ -1852,7 +1852,7 @@ hmon_hitmon(
         mon->mhp -= hmd.dmg;
         if (hmd.dmg > 0)
             NHWEB_FX(damage, .target = mon->m_id, .x = mon->mx, .y = mon->my,
-                     .amount = hmd.dmg);
+                     .amount = hmd.dmg, .seen = canspotmon(mon));
     }
     /* adjustments might have made tmp become less than what
        a level-draining artifact has already done to max HP */
@@ -4870,7 +4870,7 @@ damageum(
     mdef->mhp -= mhm.damage;
     if (mhm.damage > 0)
         NHWEB_FX(damage, .target = mdef->m_id, .x = mdef->mx, .y = mdef->my,
-                 .amount = mhm.damage);
+                 .amount = mhm.damage, .seen = canspotmon(mdef));
     if (DEADMONSTER(mdef)) {
         /* troll killed by Trollsbane won't auto-revive; FIXME? same when
            Trollsbane is wielded as primary and two-weaponing kills with
@@ -5194,7 +5194,8 @@ gulpum(struct monst *mdef, struct attack *mattk)
             mdef->mhp -= dam;
             if (dam > 0)
                 NHWEB_FX(damage, .target = mdef->m_id, .x = mdef->mx,
-                         .y = mdef->my, .amount = dam);
+                         .y = mdef->my, .amount = dam,
+                         .seen = canspotmon(mdef));
             if (DEADMONSTER(mdef)) {
                 killed(mdef);
                 if (DEADMONSTER(mdef)) /* not lifesaved */
