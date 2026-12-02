@@ -2,6 +2,7 @@
 /* Copyright (c) Dean Luick, with acknowledgements to Kevin Darcy */
 /* and Dave Cohrs, 1990.                                          */
 /* NetHack may be freely redistributed.  See license for details. */
+/* Modified for nethack-web by Kevin Tam from 2026-12-02; the history of the "web" branch of glorat/NetHack gives each change and its date. */
 
 /*
  *                      THE NEW DISPLAY CODE
