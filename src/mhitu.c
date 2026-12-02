@@ -807,7 +807,7 @@ mattacku(struct monst *mtmp)
                     j = rnd(20 + i);
                     NHWEB_FX(attack, .attacker = mtmp->m_id, .x = u.ux,
                              .y = u.uy, .roll = j, .sides = 20 + i,
-                             .tohit = tmp, .hit = tmp > j);
+                             .tohit = tmp, .hit = tmp > j, .seen = TRUE);
                     if (tmp > j) {
                         if (unsolid(gy.youmonst.data)
                             && failed_grab(mtmp, &gy.youmonst, mattk))
@@ -853,7 +853,7 @@ mattacku(struct monst *mtmp)
                         j = rnd(20 + i);
                         NHWEB_FX(attack, .attacker = mtmp->m_id, .x = u.ux,
                                  .y = u.uy, .roll = j, .sides = 20 + i,
-                                 .tohit = tmp, .hit = tmp > j);
+                                 .tohit = tmp, .hit = tmp > j, .seen = TRUE);
                     }
                     if (u.uswallow || (!mtmp->mspec_used && tmp > j)) {
                         /* force swallowing monster to be displayed
@@ -922,7 +922,7 @@ mattacku(struct monst *mtmp)
                     j = gm.mhitu_dieroll = rnd(20 + i);
                     NHWEB_FX(attack, .attacker = mtmp->m_id, .x = u.ux,
                              .y = u.uy, .roll = j, .sides = 20 + i,
-                             .tohit = tmp, .hit = tmp > j);
+                             .tohit = tmp, .hit = tmp > j, .seen = TRUE);
                     if (tmp > j)
                         sum[i] = hitmu(mtmp, mattk);
                     else

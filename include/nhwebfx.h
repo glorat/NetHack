@@ -12,7 +12,7 @@
  * decoder knows:
  *   int      a number
  *   bool     0 or 1
- *   mon      a monster's m_id, or 0 for the hero
+ *   mon      a monster's m_id, 0 for the hero, or -1 for none (a trap)
  *   species  a mons[] index
  *   coord    a map x or y
  *
@@ -20,7 +20,8 @@
  * the core, and decodes events by their names.
  *
  * attack: a to-hit roll against the creature at x, y; it hits when
- *   roll < tohit, or regardless when engulfed, so hit is the outcome.
+ *   roll < tohit, or regardless when engulfed, so hit is the outcome;
+ *   seen if the hero attacked or could spot the defender.
  * damage: the creature at x, y lost amount hit points; seen if the hero
  *   could spot it.
  * death: a monster died, after any life-saving; seen if the hero could spot
@@ -32,7 +33,8 @@
 
 #define NHWEB_FX_EVENTS(E, F) \
     E(attack, F(attacker, mon) F(defender, mon) F(x, coord) F(y, coord) \
-              F(roll, int) F(sides, int) F(tohit, int) F(hit, bool)) \
+              F(roll, int) F(sides, int) F(tohit, int) F(hit, bool) \
+              F(seen, bool)) \
     E(damage, F(target, mon) F(x, coord) F(y, coord) F(amount, int) \
               F(seen, bool)) \
     E(death, F(mon, mon) F(species, species) F(x, coord) F(y, coord) \
