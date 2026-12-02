@@ -12,7 +12,7 @@
  * decoder knows:
  *   int      a number
  *   bool     0 or 1
- *   mon      a monster's m_id, 0 for the hero, or -1 for none (a trap)
+ *   mon      a monster's m_id, 0 for the hero, or -1 for none or not known
  *   species  a mons[] index
  *   coord    a map x or y
  *

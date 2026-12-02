@@ -604,10 +604,11 @@ mattacku(struct monst *mtmp)
             } else {
                 int roll = rnd(20), dmg;
 
+                /* a high roll hits, so report it the other way up */
                 NHWEB_FX(attack, .defender = mtmp->m_id, .x = mtmp->mx,
-                         .y = mtmp->my, .roll = roll, .sides = 20,
-                         .tohit = 3 + find_mac(mtmp),
-                         .hit = roll < 3 + find_mac(mtmp), .seen = TRUE);
+                         .y = mtmp->my, .roll = 21 - roll, .sides = 20,
+                         .tohit = 19 - find_mac(mtmp),
+                         .hit = 3 + find_mac(mtmp) <= roll, .seen = TRUE);
                 if (3 + find_mac(mtmp) <= roll) {
                     pline("%s is hit by a falling piercer (you)!",
                           Monnam(mtmp));
