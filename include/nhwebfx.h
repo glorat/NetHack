@@ -19,8 +19,9 @@
  * Add, change or drop events freely: the front end reads the list below from
  * the core, and decodes events by their names.
  *
- * attack: a to-hit roll; it hits when roll < tohit, or regardless when
- *   engulfed, so hit is the outcome.
+ * attack: a to-hit roll against the creature at x, y; it hits when
+ *   roll < tohit, or regardless when engulfed, so hit is the outcome.
+ * damage: the creature at x, y lost amount hit points.
  * death: a monster died, after any life-saving; seen if the hero could spot
  *   it.
  */
@@ -29,8 +30,9 @@
 #define NHWEBFX_H
 
 #define NHWEB_FX_EVENTS(E, F) \
-    E(attack, F(attacker, mon) F(defender, mon) F(roll, int) F(sides, int) \
-              F(tohit, int) F(hit, bool)) \
+    E(attack, F(attacker, mon) F(defender, mon) F(x, coord) F(y, coord) \
+              F(roll, int) F(sides, int) F(tohit, int) F(hit, bool)) \
+    E(damage, F(target, mon) F(x, coord) F(y, coord) F(amount, int)) \
     E(death, F(mon, mon) F(species, species) F(x, coord) F(y, coord) \
              F(seen, bool))
 

@@ -805,8 +805,9 @@ mattacku(struct monst *mtmp)
                             || !touch_petrifies(gy.youmonst.data))) {
                 if (foundyou) {
                     j = rnd(20 + i);
-                    NHWEB_FX(attack, .attacker = mtmp->m_id, .roll = j,
-                             .sides = 20 + i, .tohit = tmp, .hit = tmp > j);
+                    NHWEB_FX(attack, .attacker = mtmp->m_id, .x = u.ux,
+                             .y = u.uy, .roll = j, .sides = 20 + i,
+                             .tohit = tmp, .hit = tmp > j);
                     if (tmp > j) {
                         if (unsolid(gy.youmonst.data)
                             && failed_grab(mtmp, &gy.youmonst, mattk))
@@ -850,9 +851,9 @@ mattacku(struct monst *mtmp)
                 if (foundyou) {
                     if (!u.uswallow && !mtmp->mspec_used) {
                         j = rnd(20 + i);
-                        NHWEB_FX(attack, .attacker = mtmp->m_id, .roll = j,
-                                 .sides = 20 + i, .tohit = tmp,
-                                 .hit = tmp > j);
+                        NHWEB_FX(attack, .attacker = mtmp->m_id, .x = u.ux,
+                                 .y = u.uy, .roll = j, .sides = 20 + i,
+                                 .tohit = tmp, .hit = tmp > j);
                     }
                     if (u.uswallow || (!mtmp->mspec_used && tmp > j)) {
                         /* force swallowing monster to be displayed
@@ -919,8 +920,9 @@ mattacku(struct monst *mtmp)
                         mswings(mtmp, mon_currwep, bash);
                     }
                     j = gm.mhitu_dieroll = rnd(20 + i);
-                    NHWEB_FX(attack, .attacker = mtmp->m_id, .roll = j,
-                             .sides = 20 + i, .tohit = tmp, .hit = tmp > j);
+                    NHWEB_FX(attack, .attacker = mtmp->m_id, .x = u.ux,
+                             .y = u.uy, .roll = j, .sides = 20 + i,
+                             .tohit = tmp, .hit = tmp > j);
                     if (tmp > j)
                         sum[i] = hitmu(mtmp, mattk);
                     else

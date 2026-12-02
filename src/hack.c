@@ -4247,6 +4247,8 @@ maybe_wail(void)
 void
 showdamage(int dmg)
 {
+    if (dmg > 0)
+        NHWEB_FX(damage, .x = u.ux, .y = u.uy, .amount = dmg);
     if (!iflags.showdamage || !dmg)
         return;
 

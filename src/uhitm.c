@@ -709,8 +709,8 @@ hitum_cleave(
         mon_maybe_unparalyze(mtmp);
         dieroll = rnd(20);
         mhit = (tmp > dieroll);
-        NHWEB_FX(attack, .defender = mtmp->m_id, .roll = dieroll, .sides = 20,
-                 .tohit = tmp, .hit = mhit);
+        NHWEB_FX(attack, .defender = mtmp->m_id, .x = mtmp->mx, .y = mtmp->my,
+                 .roll = dieroll, .sides = 20, .tohit = tmp, .hit = mhit);
         gb.bhitpos.x = tx, gb.bhitpos.y = ty; /* normally set by do_attack() */
         gn.notonhead = (mtmp->mx != tx || mtmp->my != ty);
         (void) known_hitum(mtmp, uwep, &mhit, tmp, armorpenalty,
@@ -782,8 +782,8 @@ hitum(struct monst *mon, struct attack *uattk)
     mon_maybe_unparalyze(mon);
     dieroll = rnd(20);
     mhit = (tmp > dieroll || u.uswallow);
-    NHWEB_FX(attack, .defender = mon->m_id, .roll = dieroll, .sides = 20,
-             .tohit = tmp, .hit = mhit);
+    NHWEB_FX(attack, .defender = mon->m_id, .x = mon->mx, .y = mon->my,
+             .roll = dieroll, .sides = 20, .tohit = tmp, .hit = mhit);
     if (tmp > dieroll)
         exercise(A_DEX, TRUE);
 
@@ -808,8 +808,8 @@ hitum(struct monst *mon, struct attack *uattk)
         mon_maybe_unparalyze(mon);
         dieroll = rnd(20);
         mhit = (tmp > dieroll || u.uswallow);
-        NHWEB_FX(attack, .defender = mon->m_id, .roll = dieroll, .sides = 20,
-                 .tohit = tmp, .hit = mhit);
+        NHWEB_FX(attack, .defender = mon->m_id, .x = mon->mx, .y = mon->my,
+                 .roll = dieroll, .sides = 20, .tohit = tmp, .hit = mhit);
         malive = known_hitum(mon, secondwep, &mhit, tmp, armorpenalty, uattk,
                              dieroll);
         /* second passive counter-attack only occurs if second attack hits */
@@ -1850,6 +1850,9 @@ hmon_hitmon(
             && hmd.dmg > 0 && u.uconduct.weaphit <= 1)
             first_weapon_hit(obj);
         mon->mhp -= hmd.dmg;
+        if (hmd.dmg > 0)
+            NHWEB_FX(damage, .target = mon->m_id, .x = mon->mx, .y = mon->my,
+                     .amount = hmd.dmg);
     }
     /* adjustments might have made tmp become less than what
        a level-draining artifact has already done to max HP */
@@ -4865,6 +4868,9 @@ damageum(
 
     mdef->mstrategy &= ~STRAT_WAITFORU; /* in case player is very fast */
     mdef->mhp -= mhm.damage;
+    if (mhm.damage > 0)
+        NHWEB_FX(damage, .target = mdef->m_id, .x = mdef->mx, .y = mdef->my,
+                 .amount = mhm.damage);
     if (DEADMONSTER(mdef)) {
         /* troll killed by Trollsbane won't auto-revive; FIXME? same when
            Trollsbane is wielded as primary and two-weaponing kills with
@@ -5186,6 +5192,9 @@ gulpum(struct monst *mdef, struct attack *mattk)
             }
             end_engulf();
             mdef->mhp -= dam;
+            if (dam > 0)
+                NHWEB_FX(damage, .target = mdef->m_id, .x = mdef->mx,
+                         .y = mdef->my, .amount = dam);
             if (DEADMONSTER(mdef)) {
                 killed(mdef);
                 if (DEADMONSTER(mdef)) /* not lifesaved */
@@ -5527,8 +5536,9 @@ hmonas(struct monst *mon)
             mon_maybe_unparalyze(mon);
             dieroll = rnd(20);
             dhit = (tmp > dieroll || u.uswallow);
-            NHWEB_FX(attack, .defender = mon->m_id, .roll = dieroll,
-                     .sides = 20, .tohit = tmp, .hit = dhit);
+            NHWEB_FX(attack, .defender = mon->m_id, .x = mon->mx,
+                     .y = mon->my, .roll = dieroll, .sides = 20, .tohit = tmp,
+                     .hit = dhit);
             if (multi_weap > 1)
                 ++gt.twohits;
             /* caller must set gb.bhitpos */
@@ -5579,8 +5589,9 @@ hmonas(struct monst *mon)
             mon_maybe_unparalyze(mon);
             dieroll = rnd(20);
             dhit = (tmp > dieroll || u.uswallow);
-            NHWEB_FX(attack, .defender = mon->m_id, .roll = dieroll,
-                     .sides = 20, .tohit = tmp, .hit = dhit);
+            NHWEB_FX(attack, .defender = mon->m_id, .x = mon->mx,
+                     .y = mon->my, .roll = dieroll, .sides = 20, .tohit = tmp,
+                     .hit = dhit);
             if (dhit) {
                 int compat, specialdmg;
                 long silverhit = 0L;
