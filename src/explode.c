@@ -525,6 +525,10 @@ explode(
                      * deal 1 damage), ignore it for golemeffects(). */
                     golemeffects(mtmp, (int) adtyp, dam);
                     mtmp->mhp -= itemdmg; /* item destruction dmg */
+                    if (itemdmg > 0)
+                        NHWEB_FX(damage, .target = mtmp->m_id, .x = mtmp->mx,
+                                 .y = mtmp->my, .amount = itemdmg,
+                                 .seen = canspotmon(mtmp));
                 } else {
                     /* Call resist with 0 and do damage manually so 1) we can
                      * get out the message before doing the damage, and 2) we
@@ -552,6 +556,10 @@ explode(
                     else if (resists_fire(mtmp) && adtyp == AD_COLD)
                         mdam *= 2;
                     mtmp->mhp -= mdam + itemdmg;
+                    if (mdam + itemdmg > 0)
+                        NHWEB_FX(damage, .target = mtmp->m_id, .x = mtmp->mx,
+                                 .y = mtmp->my, .amount = mdam + itemdmg,
+                                 .seen = canspotmon(mtmp));
                 }
                 if (DEADMONSTER(mtmp)) {
                     int xkflg = ((adtyp == AD_FIRE

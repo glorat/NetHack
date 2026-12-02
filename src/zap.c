@@ -533,6 +533,10 @@ bhitm(struct monst *mtmp, struct obj *otmp)
                    && !DEADMONSTER(mtmp)) {
             mtmp->mhp -= dmg;
             mtmp->mhpmax -= dmg;
+            if (dmg > 0)
+                NHWEB_FX(damage, .target = mtmp->m_id, .x = mtmp->mx,
+                         .y = mtmp->my, .amount = dmg,
+                         .seen = canspotmon(mtmp));
             /* die if already level 0, regardless of hit points */
             if (DEADMONSTER(mtmp) || mtmp->mhpmax <= 0 || mtmp->m_lev < 1) {
                 killed(mtmp);
@@ -4395,6 +4399,9 @@ zhitm(
     debugpline3("zapped monster hp = %d (= %d - %d)", mon->mhp - tmp,
                 mon->mhp, tmp);
     mon->mhp -= tmp;
+    if (tmp > 0)
+        NHWEB_FX(damage, .target = mon->m_id, .x = mon->mx, .y = mon->my,
+                 .amount = tmp, .seen = canspotmon(mon));
     return tmp;
 }
 
@@ -6148,6 +6155,10 @@ resist(struct monst *mtmp, char oclass, int damage, int tell)
 
     if (damage) {
         mtmp->mhp -= damage;
+        if (damage > 0)
+            NHWEB_FX(damage, .target = mtmp->m_id, .x = mtmp->mx,
+                     .y = mtmp->my, .amount = damage,
+                     .seen = canspotmon(mtmp));
         if (DEADMONSTER(mtmp)) {
             if (gm.m_using)
                 monkilled(mtmp, "", AD_RBRE);

@@ -150,6 +150,9 @@ precheck(struct monst *mon, struct obj *obj)
         }
         m_useup(mon, obj);
         mon->mhp -= dam;
+        if (dam > 0)
+            NHWEB_FX(damage, .target = mon->m_id, .x = mon->mx, .y = mon->my,
+                     .amount = dam, .seen = canspotmon(mon));
         if (DEADMONSTER(mon)) {
             monkilled(mon, "", AD_RBRE);
             return 1;
@@ -1993,6 +1996,11 @@ use_offensive(struct monst *mtmp)
                     mtmp2->mhp -= num;
                     if (resists_cold(mtmp2))
                         mtmp2->mhp -= 3 * num;
+                    if (num > 0)
+                        NHWEB_FX(damage, .target = mtmp2->m_id,
+                                 .x = mtmp2->mx, .y = mtmp2->my,
+                                 .amount = resists_cold(mtmp2) ? 4 * num : num,
+                                 .seen = canspotmon(mtmp2));
                     if (DEADMONSTER(mtmp2)) {
                         mondied(mtmp2);
                         break;

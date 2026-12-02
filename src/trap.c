@@ -1800,6 +1800,10 @@ trapeffect_fire_trap(
             ignite_items(mtmp->minvent);
             if (!DEADMONSTER(mtmp)) {
                 mtmp->mhp -= xtradmg;
+                if (xtradmg > 0)
+                    NHWEB_FX(damage, .target = mtmp->m_id, .x = mtmp->mx,
+                             .y = mtmp->my, .amount = xtradmg,
+                             .seen = canspotmon(mtmp));
                 if (DEADMONSTER(mtmp)) { /* NOW it's dead */
                     monkilled(mtmp, "", AD_FIRE);
                     trapkilled = TRUE;
@@ -2433,6 +2437,10 @@ trapeffect_anti_magic(
             if (in_sight)
                 seetrap(trap);
             mtmp->mhp -= dmgval2;
+            if (dmgval2 > 0)
+                NHWEB_FX(damage, .target = mtmp->m_id, .x = mtmp->mx,
+                         .y = mtmp->my, .amount = dmgval2,
+                         .seen = canspotmon(mtmp));
             if (DEADMONSTER(mtmp))
                 monkilled(mtmp,
                           in_sight
@@ -5483,9 +5491,15 @@ try_disarm(
             pline("Whoops...");
             if (mtmp) { /* must be a trap that holds monsters */
                 if (ttype == BEAR_TRAP) {
+                    int dmg;
+
                     if (mtmp->mtame)
                         abuse_dog(mtmp);
-                    mtmp->mhp -= rnd(4);
+                    dmg = rnd(4);
+                    mtmp->mhp -= dmg;
+                    NHWEB_FX(damage, .target = mtmp->m_id, .x = mtmp->mx,
+                             .y = mtmp->my, .amount = dmg,
+                             .seen = canspotmon(mtmp));
                     if (DEADMONSTER(mtmp))
                         killed(mtmp);
                 } else if (ttype == WEB) {
@@ -6751,6 +6765,8 @@ thitm(
         }
         if (!harmless) {
             mon->mhp -= dam;
+            NHWEB_FX(damage, .target = mon->m_id, .x = mon->mx, .y = mon->my,
+                     .amount = dam, .seen = canspotmon(mon));
             if (mon->mhp <= 0) {
                 int xx = mon->mx, yy = mon->my;
 
