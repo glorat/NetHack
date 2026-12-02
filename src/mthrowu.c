@@ -104,7 +104,12 @@ thitu(
             : an(name);
     is_acid = (obj && obj->otyp == ACID_VENOM);
 
-    if (u.uac + tlev <= (dieroll = rnd(20))) {
+    dieroll = rnd(20);
+    NHWEB_FX(attack, .attacker = gm.marcher ? (int) gm.marcher->m_id : -1,
+             .x = u.ux, .y = u.uy, .roll = dieroll, .sides = 20,
+             .tohit = u.uac + tlev, .hit = dieroll < u.uac + tlev,
+             .seen = TRUE);
+    if (u.uac + tlev <= dieroll) {
         ++gm.mesg_given;
         if (Blind || !flags.verbose) {
             pline("It misses.");
@@ -327,7 +332,7 @@ ohitmon(
                          * unless it's gone (for rolling_boulder_traps) */
     boolean verbose) /* give messages even when you can't see what happened */
 {
-    int damage, tmp;
+    int damage, tmp, dieroll;
     boolean vis, ismimic, objgone;
     struct obj *mon_launcher = gm.marcher ? MON_WEP(gm.marcher) : NULL;
 
@@ -348,7 +353,12 @@ ohitmon(
         if (mon_launcher && mon_launcher->oartifact)
             tmp += spec_abon(mon_launcher, mtmp);
     }
-    if (tmp < rnd(20)) {
+    dieroll = rnd(20);
+    NHWEB_FX(attack, .attacker = gm.marcher ? (int) gm.marcher->m_id : -1,
+             .defender = mtmp->m_id, .x = mtmp->mx, .y = mtmp->my,
+             .roll = dieroll, .sides = 20, .tohit = tmp + 1,
+             .hit = dieroll <= tmp, .seen = canspotmon(mtmp));
+    if (tmp < dieroll) {
         if (!ismimic) {
             if (vis)
                 miss(distant_name(otmp, mshot_xname), mtmp);
@@ -452,6 +462,10 @@ ohitmon(
         /* might already be dead (if petrified) */
         if (!harmless && !DEADMONSTER(mtmp)) {
             mtmp->mhp -= damage;
+            if (damage > 0)
+                NHWEB_FX(damage, .target = mtmp->m_id, .x = mtmp->mx,
+                         .y = mtmp->my, .amount = damage,
+                         .seen = canspotmon(mtmp));
             if (DEADMONSTER(mtmp)) {
                 if (vis || (verbose && !gm.mtarget))
                     pline("%s is %s!", Monnam(mtmp),
@@ -936,6 +950,10 @@ return_from_mtoss(
             if (otmp->oartifact)
                 (void) artifact_hit((struct monst *) 0, magr, otmp, &dmg, 0);
             magr->mhp -= dmg;
+            if (dmg > 0)
+                NHWEB_FX(damage, .target = magr->m_id, .x = magr->mx,
+                         .y = magr->my, .amount = dmg,
+                         .seen = canspotmon(magr));
             if (DEADMONSTER(magr))
                 monkilled(magr, canspotmon(magr) ? "" : (char *) 0, AD_PHYS);
         }
