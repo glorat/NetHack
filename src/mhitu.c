@@ -804,7 +804,10 @@ mattacku(struct monst *mtmp)
             if (!range2 && (!MON_WEP(mtmp) || mtmp->mconf || Conflict
                             || !touch_petrifies(gy.youmonst.data))) {
                 if (foundyou) {
-                    if (tmp > (j = rnd(20 + i))) {
+                    j = rnd(20 + i);
+                    NHWEB_FX(attack, .attacker = mtmp->m_id, .roll = j,
+                             .sides = 20 + i, .tohit = tmp, .hit = tmp > j);
+                    if (tmp > j) {
                         if (unsolid(gy.youmonst.data)
                             && failed_grab(mtmp, &gy.youmonst, mattk))
                             continue;
@@ -845,8 +848,13 @@ mattacku(struct monst *mtmp)
         case AT_ENGL:
             if (!range2) {
                 if (foundyou) {
-                    if (u.uswallow
-                        || (!mtmp->mspec_used && tmp > (j = rnd(20 + i)))) {
+                    if (!u.uswallow && !mtmp->mspec_used) {
+                        j = rnd(20 + i);
+                        NHWEB_FX(attack, .attacker = mtmp->m_id, .roll = j,
+                                 .sides = 20 + i, .tohit = tmp,
+                                 .hit = tmp > j);
+                    }
+                    if (u.uswallow || (!mtmp->mspec_used && tmp > j)) {
                         /* force swallowing monster to be displayed
                            even when hero is moving away */
                         flush_screen(1);
@@ -910,7 +918,10 @@ mattacku(struct monst *mtmp)
                         tmp += hittmp;
                         mswings(mtmp, mon_currwep, bash);
                     }
-                    if (tmp > (j = gm.mhitu_dieroll = rnd(20 + i)))
+                    j = gm.mhitu_dieroll = rnd(20 + i);
+                    NHWEB_FX(attack, .attacker = mtmp->m_id, .roll = j,
+                             .sides = 20 + i, .tohit = tmp, .hit = tmp > j);
+                    if (tmp > j)
                         sum[i] = hitmu(mtmp, mattk);
                     else
                         missmu(mtmp, (tmp == j), mattk);

@@ -709,6 +709,8 @@ hitum_cleave(
         mon_maybe_unparalyze(mtmp);
         dieroll = rnd(20);
         mhit = (tmp > dieroll);
+        NHWEB_FX(attack, .defender = mtmp->m_id, .roll = dieroll, .sides = 20,
+                 .tohit = tmp, .hit = mhit);
         gb.bhitpos.x = tx, gb.bhitpos.y = ty; /* normally set by do_attack() */
         gn.notonhead = (mtmp->mx != tx || mtmp->my != ty);
         (void) known_hitum(mtmp, uwep, &mhit, tmp, armorpenalty,
@@ -780,6 +782,8 @@ hitum(struct monst *mon, struct attack *uattk)
     mon_maybe_unparalyze(mon);
     dieroll = rnd(20);
     mhit = (tmp > dieroll || u.uswallow);
+    NHWEB_FX(attack, .defender = mon->m_id, .roll = dieroll, .sides = 20,
+             .tohit = tmp, .hit = mhit);
     if (tmp > dieroll)
         exercise(A_DEX, TRUE);
 
@@ -804,6 +808,8 @@ hitum(struct monst *mon, struct attack *uattk)
         mon_maybe_unparalyze(mon);
         dieroll = rnd(20);
         mhit = (tmp > dieroll || u.uswallow);
+        NHWEB_FX(attack, .defender = mon->m_id, .roll = dieroll, .sides = 20,
+                 .tohit = tmp, .hit = mhit);
         malive = known_hitum(mon, secondwep, &mhit, tmp, armorpenalty, uattk,
                              dieroll);
         /* second passive counter-attack only occurs if second attack hits */
@@ -5521,6 +5527,8 @@ hmonas(struct monst *mon)
             mon_maybe_unparalyze(mon);
             dieroll = rnd(20);
             dhit = (tmp > dieroll || u.uswallow);
+            NHWEB_FX(attack, .defender = mon->m_id, .roll = dieroll,
+                     .sides = 20, .tohit = tmp, .hit = dhit);
             if (multi_weap > 1)
                 ++gt.twohits;
             /* caller must set gb.bhitpos */
@@ -5571,6 +5579,8 @@ hmonas(struct monst *mon)
             mon_maybe_unparalyze(mon);
             dieroll = rnd(20);
             dhit = (tmp > dieroll || u.uswallow);
+            NHWEB_FX(attack, .defender = mon->m_id, .roll = dieroll,
+                     .sides = 20, .tohit = tmp, .hit = dhit);
             if (dhit) {
                 int compat, specialdmg;
                 long silverhit = 0L;
