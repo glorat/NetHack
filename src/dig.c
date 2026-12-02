@@ -1573,6 +1573,13 @@ zap_dig(void)
             if (digests(mtmp->data))
                 You("pierce %s %s wall!", s_suffix(mon_nam(mtmp)),
                     mbodypart(mtmp, STOMACH));
+            if (mtmp->mhp > 1)
+                NHWEB_FX(damage, .target = mtmp->m_id, .x = mtmp->mx,
+                         .y = mtmp->my,
+                         .amount = mtmp->mhp
+                                   - (unique_corpstat(mtmp->data)
+                                          ? (mtmp->mhp + 1) / 2 : 1),
+                         .seen = canspotmon(mtmp));
             if (unique_corpstat(mtmp->data))
                 mtmp->mhp = (mtmp->mhp + 1) / 2;
             else

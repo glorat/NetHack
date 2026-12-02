@@ -6469,6 +6469,9 @@ light_hits_gremlin(struct monst *mon, int dmg)
         pline_mon(mon, "%s recoils from the light!", Monnam(mon));
     }
     mon->mhp -= dmg;
+    if (dmg > 0)
+        NHWEB_FX(damage, .target = mon->m_id, .x = mon->mx, .y = mon->my,
+                 .amount = dmg, .seen = canspotmon(mon));
     wake_nearto(mon->mx, mon->my, 30);
     if (DEADMONSTER(mon)) {
         if (svc.context.mon_moving)

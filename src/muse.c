@@ -1996,11 +1996,6 @@ use_offensive(struct monst *mtmp)
                     mtmp2->mhp -= num;
                     if (resists_cold(mtmp2))
                         mtmp2->mhp -= 3 * num;
-                    if (num > 0)
-                        NHWEB_FX(damage, .target = mtmp2->m_id,
-                                 .x = mtmp2->mx, .y = mtmp2->my,
-                                 .amount = resists_cold(mtmp2) ? 4 * num : num,
-                                 .seen = canspotmon(mtmp2));
                     if (DEADMONSTER(mtmp2)) {
                         mondied(mtmp2);
                         break;
