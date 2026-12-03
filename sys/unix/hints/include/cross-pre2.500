@@ -356,7 +356,7 @@ WASM_CFLAGS += -DSELF_RECOVER -DPREFIXES_IN_USE
 # visits tables in; a replay must see the same order
 WASM_CFLAGS += '-Dluai_makeseed(L)=0'
 WASM_CFLAGS += -DCROSSCOMPILE
-WASM_TARGET_CFLAGS = -DCROSSCOMPILE_TARGET -DCROSS_TO_WASM
+WASM_TARGET_CFLAGS = -DCROSSCOMPILE_TARGET -DCROSS_TO_WASM -DSND_LIB_NHWEB
 # For src Makefile
 override CFLAGS = $(WASM_CFLAGS)
 override TARGET_CFLAGS = $(EMCC_CFLAGS) $(WASM_CFLAGS) $(WASM_TARGET_CFLAGS)
@@ -366,10 +366,12 @@ override TARGET_CXXFLAGS = $(TARGET_CFLAGS)
 override TARGET_LINK = $(TARGET_CC)
 override TARGET_LFLAGS= $(EMCC_LFLAGS)
 override SYSSRC = ../sys/libnh/libnhmain.c ../sys/libnh/nhwebfx.c \
+		../sys/libnh/nhwebsound.c \
 		../sys/share/ioctl.c ../sys/share/unixtty.c \
 		../sys/unix/unixunix.c ../sys/unix/unixres.c \
 		../win/shim/winshim.c
 override SYSOBJ= $(TARGETPFX)libnhmain.o $(TARGETPFX)nhwebfx.o \
+		$(TARGETPFX)nhwebsound.o \
 		$(TARGETPFX)ioctl.o $(TARGETPFX)unixtty.o \
 		$(TARGETPFX)unixunix.o $(TARGETPFX)unixres.o \
 		$(TARGETPFX)winshim.o

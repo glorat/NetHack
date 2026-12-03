@@ -94,6 +94,10 @@ nhmain(int argc, char *argv[])
     (void) umask(0777 & ~FCMASK);
 
     choose_windows(DEFAULT_WINDOW_SYS);
+#ifdef SND_LIB_NHWEB
+    /* the front end chooses what, if anything, each sound plays */
+    assign_soundlib(soundlib_nhweb);
+#endif
 
 #ifdef CHDIR /* otherwise no chdir() */
     /*

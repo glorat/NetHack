@@ -27,6 +27,10 @@
  *   could spot it.
  * death: a monster died, after any life-saving; seen if the hero could spot
  *   it.
+ * sound_effect, sound_achievement, sound_notes: the core's sounds, as
+ *   nhwebsound.c passes them on; nhweb_sound_names() names the effect and
+ *   achievement kind numbers.  notes holds up to ten notes, three bits each
+ *   from the lowest, A as 1; instrument is a General MIDI program number.
  */
 
 #ifndef NHWEBFX_H
@@ -39,7 +43,10 @@
     E(damage, F(target, mon) F(x, coord) F(y, coord) F(amount, int) \
               F(seen, bool)) \
     E(death, F(mon, mon) F(species, species) F(x, coord) F(y, coord) \
-             F(seen, bool))
+             F(seen, bool)) \
+    E(sound_effect, F(effect, int) F(volume, int)) \
+    E(sound_achievement, F(achievement, int) F(kind, int) F(value, int)) \
+    E(sound_notes, F(instrument, int) F(notes, int) F(volume, int))
 
 #ifdef __EMSCRIPTEN__
 

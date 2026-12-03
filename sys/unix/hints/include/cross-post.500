@@ -182,6 +182,7 @@ $(TARGETPFX)unixtty.o : ../sys/share/unixtty.c $(HACK_H)
 $(TARGETPFX)winshim.o : ../win/shim/winshim.c $(HACK_H)
 $(TARGETPFX)libnhmain.o : ../sys/libnh/libnhmain.c $(HACK_H)
 $(TARGETPFX)nhwebfx.o : ../sys/libnh/nhwebfx.c $(HACK_H)
+$(TARGETPFX)nhwebsound.o : ../sys/libnh/nhwebsound.c $(HACK_H)
 endif  # CROSS_TO_WASM
 
 #
