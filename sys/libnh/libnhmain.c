@@ -900,7 +900,7 @@ EMSCRIPTEN_KEEPALIVE int nhweb_chosen(int);
 EMSCRIPTEN_KEEPALIVE void nhweb_choose(int, int, int, int);
 EMSCRIPTEN_KEEPALIVE const char *nhweb_describe(int, int);
 EMSCRIPTEN_KEEPALIVE int nhweb_terrain_glyph(int, int);
-EMSCRIPTEN_KEEPALIVE int nhweb_glyph_kind(int);
+EMSCRIPTEN_KEEPALIVE int nhweb_glyph_kind(int, int, int);
 EMSCRIPTEN_KEEPALIVE int nhweb_map_marks(int, int, int, unsigned);
 EMSCRIPTEN_KEEPALIVE int nhweb_in_play(void);
 EMSCRIPTEN_KEEPALIVE int nhweb_reseed(unsigned long);
@@ -1130,16 +1130,19 @@ nhweb_terrain_glyph(int x, int y)
     return known_terrain_glyph(x, y);
 }
 
-/* What a glyph shows, broadly, for an overview of the level: 0 nothing,
-   1 wall, 2 floor, 3 corridor, 4 door, 5 stairs or ladder, 6 water, 7 lava,
-   8 other dungeon feature, 9 trap, 10 object, 11 monster, 12 pet */
+/* What a glyph drawn at x,y shows, broadly, for an overview of the level:
+   0 nothing, 1 wall, 2 floor, 3 corridor, 4 door or doorway, 5 stairs or
+   ladder, 6 water, 7 lava, 8 other dungeon feature, 9 trap, 10 object,
+   11 monster, 12 pet (only where the map marks pets), 13 the hero */
 int
-nhweb_glyph_kind(int glyph)
+nhweb_glyph_kind(int glyph, int x, int y)
 {
     int sym;
 
+    if (x == u.ux && y == u.uy && glyph_is_monster(glyph))
+        return 13;
     if (glyph_is_pet(glyph))
-        return 12;
+        return iflags.hilite_pet ? 12 : 11;
     if (glyph_is_monster(glyph) || glyph_is_invisible(glyph)
         || glyph_is_warning(glyph) || glyph_is_swallow(glyph))
         return 11;
@@ -1150,12 +1153,13 @@ nhweb_glyph_kind(int glyph)
     if (!glyph_is_cmap(glyph))
         return 0;
     sym = glyph_to_cmap(glyph);
-    if (sym == S_stone)
+    /* beams and other passing effects, but a poison cloud lingers */
+    if (sym == S_stone || (sym >= S_vbeam && sym != S_poisoncloud))
         return 0;
     if (sym <= S_trwall || sym == S_bars || sym == S_tree
         || sym == S_vcdbridge || sym == S_hcdbridge)
         return 1;
-    if (sym >= S_vodoor && sym <= S_hcdoor)
+    if (sym >= S_ndoor && sym <= S_hcdoor)
         return 4;
     if (sym == S_corr || sym == S_litcorr || sym == S_engrcorr)
         return 3;
