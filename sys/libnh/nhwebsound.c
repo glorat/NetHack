@@ -27,9 +27,9 @@ struct sound_procs nhweb_sound_procs = {
 };
 
 staticfn void
-nhweb_achievement(schar achievement, schar kind, int32_t value)
+nhweb_achievement(schar achievement, schar sa2, int32_t value)
 {
-    NHWEB_FX(sound_achievement, .achievement = achievement, .kind = kind,
+    NHWEB_FX(sound_achievement, .achievement = achievement, .sa2 = sa2,
              .value = value);
 }
 
@@ -73,7 +73,7 @@ static const char *const sa2_names[number_of_sa2_entries] = {
 EMSCRIPTEN_KEEPALIVE const char *nhweb_sound_names(void);
 
 /* the names the events' numbers stand for, a line each: sound effects by
-   number from 1, then sound_achievement's kinds from 1 */
+   number from 1, then sound_achievement's sa2 numbers from 1 */
 const char *
 nhweb_sound_names(void)
 {
