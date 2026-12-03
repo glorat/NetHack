@@ -1,6 +1,7 @@
 /* NetHack 5.0	sndprocs.h	$NHDT-Date: 1725653015 2024/09/06 20:03:35 $  $NHDT-Branch: NetHack-3.7 $:$NHDT-Revision: 1.26 $ */
 /* Copyright (c) Michael Allison, 2022                                */
 /* NetHack may be freely redistributed.  See license for details. */
+/* Modified for nethack-web by Kevin Tam from 2026-12-03; the history of the "web" branch of glorat/NetHack gives each change and its date. */
 
 #ifndef SNDPROCS_H
 #define SNDPROCS_H
