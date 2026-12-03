@@ -900,6 +900,7 @@ EMSCRIPTEN_KEEPALIVE int nhweb_chosen(int);
 EMSCRIPTEN_KEEPALIVE void nhweb_choose(int, int, int, int);
 EMSCRIPTEN_KEEPALIVE const char *nhweb_describe(int, int);
 EMSCRIPTEN_KEEPALIVE int nhweb_terrain_glyph(int, int);
+EMSCRIPTEN_KEEPALIVE int nhweb_glyph_kind(int);
 EMSCRIPTEN_KEEPALIVE int nhweb_map_marks(int, int, int, unsigned);
 EMSCRIPTEN_KEEPALIVE int nhweb_in_play(void);
 EMSCRIPTEN_KEEPALIVE int nhweb_reseed(unsigned long);
@@ -1127,6 +1128,46 @@ nhweb_terrain_glyph(int x, int y)
     if (!program_state.in_moveloop || !isok(x, y))
         return -1;
     return known_terrain_glyph(x, y);
+}
+
+/* What a glyph shows, broadly, for an overview of the level: 0 nothing,
+   1 wall, 2 floor, 3 corridor, 4 door, 5 stairs or ladder, 6 water, 7 lava,
+   8 other dungeon feature, 9 trap, 10 object, 11 monster, 12 pet */
+int
+nhweb_glyph_kind(int glyph)
+{
+    int sym;
+
+    if (glyph_is_pet(glyph))
+        return 12;
+    if (glyph_is_monster(glyph) || glyph_is_invisible(glyph)
+        || glyph_is_warning(glyph) || glyph_is_swallow(glyph))
+        return 11;
+    if (glyph_is_object(glyph))
+        return 10;
+    if (glyph_is_trap(glyph))
+        return 9;
+    if (!glyph_is_cmap(glyph))
+        return 0;
+    sym = glyph_to_cmap(glyph);
+    if (sym == S_stone)
+        return 0;
+    if (sym <= S_trwall || sym == S_bars || sym == S_tree
+        || sym == S_vcdbridge || sym == S_hcdbridge)
+        return 1;
+    if (sym >= S_vodoor && sym <= S_hcdoor)
+        return 4;
+    if (sym == S_corr || sym == S_litcorr || sym == S_engrcorr)
+        return 3;
+    if (sym >= S_upstair && sym <= S_brdnladder)
+        return 5;
+    if (sym == S_pool || sym == S_water)
+        return 6;
+    if (sym == S_lava || sym == S_lavawall)
+        return 7;
+    if (sym >= S_altar && sym <= S_fountain)
+        return 8;
+    return 2;
 }
 
 /* The map's ascii_map option, which the front end also switches outside the
