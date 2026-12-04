@@ -1182,6 +1182,7 @@ hitmu(struct monst *mtmp, struct attack *mattk)
     mhm.permdmg = 0;
     mhm.specialdmg = 0;
     mhm.done = FALSE;
+    NHWEB_FX_HERO_ADTYP(mattk->adtyp);
 
     if (!canspotmon(mtmp))
         map_invisible(mtmp->mx, mtmp->my);

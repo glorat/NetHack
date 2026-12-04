@@ -80,6 +80,14 @@ NHWEB_FX_EVENTS(NHWEB_FX_STRUCT, NHWEB_FX_FIELD)
 
 extern void nhweb_fx_raise(int, const int *, int);
 extern void nhweb_fx_flush(void);
+/* the damage type of the hero's next damage event, if it comes on the turn
+   it was noted on */
+extern int nhweb_hero_adtyp;
+extern long nhweb_hero_adtyp_turn;
+#define NHWEB_FX_HERO_ADTYP(t) \
+    ((void) (nhweb_hero_adtyp = (t), nhweb_hero_adtyp_turn = svm.moves))
+#define NHWEB_FX_HERO_ADTYP_NOW() \
+    (nhweb_hero_adtyp_turn == svm.moves ? nhweb_hero_adtyp : AD_PHYS)
 
 /* NHWEB_FX(attack, .attacker = mtmp->m_id, .roll = j, ...); fields left
    out are 0 */
@@ -97,6 +105,7 @@ extern void nhweb_fx_flush(void);
 #else /* !__EMSCRIPTEN__ */
 
 #define NHWEB_FX(name, ...) ((void) 0)
+#define NHWEB_FX_HERO_ADTYP(t) ((void) 0)
 #define nhweb_fx_flush() ((void) 0)
 
 #endif /* __EMSCRIPTEN__ */

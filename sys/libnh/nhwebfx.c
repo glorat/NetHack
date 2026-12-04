@@ -40,6 +40,9 @@ nhweb_fx_raise(int type, const int *fields, int n)
     fxlen += n;
 }
 
+int nhweb_hero_adtyp;
+long nhweb_hero_adtyp_turn;
+
 void
 nhweb_fx_flush(void)
 {

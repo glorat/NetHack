@@ -638,6 +638,9 @@ explode(
                 u.mh -= damu;
             else
                 u.uhp -= damu;
+            if (damu > 0)
+                NHWEB_FX(damage, .x = u.ux, .y = u.uy, .amount = damu,
+                         .seen = TRUE, .adtyp = adtyp);
             disp.botl = TRUE;
         }
 

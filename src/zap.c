@@ -4414,6 +4414,7 @@ zhitu(
     int dam = 0, abstyp = zaptype(type);
     int orig_dam = 0;
 
+    NHWEB_FX_HERO_ADTYP(abstyp % 10 + 1);
     switch (abstyp % 10) {
     case ZT_MAGIC_MISSILE:
         if (Antimagic) {

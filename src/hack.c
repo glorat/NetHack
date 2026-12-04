@@ -4248,7 +4248,9 @@ void
 showdamage(int dmg)
 {
     if (dmg > 0)
-        NHWEB_FX(damage, .x = u.ux, .y = u.uy, .amount = dmg, .seen = TRUE);
+        NHWEB_FX(damage, .x = u.ux, .y = u.uy, .amount = dmg, .seen = TRUE,
+                 .adtyp = NHWEB_FX_HERO_ADTYP_NOW());
+    NHWEB_FX_HERO_ADTYP(AD_PHYS);
     if (!iflags.showdamage || !dmg)
         return;
 
