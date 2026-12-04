@@ -35,6 +35,10 @@
  * launch: the creature at x, y threw or fired weapon (as for attack);
  *   launcher is the oc_skill of the launcher it was fired from, 0 if thrown
  *   by hand, and weight its weight.
+ * move: the hero (mon 0) or a monster went from fx, fy to x, y on the
+ *   level, by a step or any other way, such as a teleport; seen if the hero
+ *   could spot the monster.  Each step of a run or travel is its own event,
+ *   though the screen is redrawn only now and then.
  * sound_effect, sound_achievement, sound_notes: the core's sounds, as
  *   nhwebsound.c passes them on; nhweb_sound_names() names the effect and
  *   sa2 numbers.  notes holds up to ten notes, three bits each
@@ -58,6 +62,8 @@
     E(launch, F(thrower, mon) F(x, coord) F(y, coord) F(weapon, int) \
               F(skill, int) F(wclass, int) F(launcher, int) \
               F(weight, int) F(seen, bool)) \
+    E(move, F(mon, mon) F(fx, coord) F(fy, coord) F(x, coord) F(y, coord) \
+            F(seen, bool)) \
     E(sound_effect, F(effect, int) F(volume, int)) \
     E(sound_achievement, F(achievement, int) F(sa2, int) F(value, int)) \
     E(sound_notes, F(instrument, int) F(notes, int) F(volume, int))

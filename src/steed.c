@@ -927,6 +927,10 @@ place_monster(struct monst *mon, coordxy x, coordxy y)
         impossible("placing %s over %s at <%d,%d>, mstates:%lx %lx on %s?",
                    monnm, othnm, x, y, othermon->mstate, mon->mstate, buf);
     }
+    /* a move on the level, not a monster arriving on it */
+    if (mon->mstate == MON_FLOOR && mon->mx && (mon->mx != x || mon->my != y))
+        NHWEB_FX(move, .mon = mon->m_id, .fx = mon->mx, .fy = mon->my,
+                 .x = x, .y = y, .seen = canspotmon(mon));
     mon->mx = x, mon->my = y;
     svl.level.monsters[x][y] = mon;
     mon->mstate = MON_FLOOR;

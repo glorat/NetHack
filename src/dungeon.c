@@ -1577,6 +1577,10 @@ u_on_newpos(coordxy x, coordxy y)
     }
     u.ux = x;
     u.uy = y;
+    /* from where the hero stood before, on this same level */
+    if (on_level(&u.uz, &u.uz0) && (u.ux0 != x || u.uy0 != y))
+        NHWEB_FX(move, .mon = 0, .fx = u.ux0, .fy = u.uy0, .x = x, .y = y,
+                 .seen = TRUE);
 #ifdef CLIPPING
     cliparound(u.ux, u.uy);
 #endif
