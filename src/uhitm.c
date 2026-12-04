@@ -711,7 +711,7 @@ hitum_cleave(
         mhit = (tmp > dieroll);
         NHWEB_FX(attack, .defender = mtmp->m_id, .x = mtmp->mx, .y = mtmp->my,
                  .roll = dieroll, .sides = 20, .tohit = tmp, .hit = mhit,
-                 .seen = TRUE, .ax = u.ux, .ay = u.uy);
+                 .seen = TRUE, .ax = u.ux, .ay = u.uy, NHWEB_FX_WEAPON(uwep));
         gb.bhitpos.x = tx, gb.bhitpos.y = ty; /* normally set by do_attack() */
         gn.notonhead = (mtmp->mx != tx || mtmp->my != ty);
         (void) known_hitum(mtmp, uwep, &mhit, tmp, armorpenalty,
@@ -785,7 +785,8 @@ hitum(struct monst *mon, struct attack *uattk)
     mhit = (tmp > dieroll || u.uswallow);
     NHWEB_FX(attack, .defender = mon->m_id, .x = mon->mx, .y = mon->my,
              .roll = dieroll, .sides = 20, .tohit = tmp, .hit = mhit,
-             .seen = TRUE, .ax = u.ux, .ay = u.uy);
+             .seen = TRUE, .ax = u.ux, .ay = u.uy, NHWEB_FX_WEAPON(uwep),
+             .bare = !uwep && !Upolyd);
     if (tmp > dieroll)
         exercise(A_DEX, TRUE);
 
@@ -812,7 +813,8 @@ hitum(struct monst *mon, struct attack *uattk)
         mhit = (tmp > dieroll || u.uswallow);
         NHWEB_FX(attack, .defender = mon->m_id, .x = mon->mx, .y = mon->my,
                  .roll = dieroll, .sides = 20, .tohit = tmp, .hit = mhit,
-                 .seen = TRUE, .ax = u.ux, .ay = u.uy);
+                 .seen = TRUE, .ax = u.ux, .ay = u.uy,
+                 NHWEB_FX_WEAPON(secondwep), .bare = !secondwep && !Upolyd);
         malive = known_hitum(mon, secondwep, &mhit, tmp, armorpenalty, uattk,
                              dieroll);
         /* second passive counter-attack only occurs if second attack hits */
@@ -4877,7 +4879,8 @@ damageum(
     mdef->mhp -= mhm.damage;
     if (mhm.damage > 0)
         NHWEB_FX(damage, .target = mdef->m_id, .x = mdef->mx, .y = mdef->my,
-                 .amount = mhm.damage, .seen = canspotmon(mdef));
+                 .amount = mhm.damage, .seen = canspotmon(mdef),
+                 .adtyp = mattk->adtyp);
     if (DEADMONSTER(mdef)) {
         /* troll killed by Trollsbane won't auto-revive; FIXME? same when
            Trollsbane is wielded as primary and two-weaponing kills with

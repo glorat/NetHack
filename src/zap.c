@@ -4401,7 +4401,7 @@ zhitm(
     mon->mhp -= tmp;
     if (tmp > 0)
         NHWEB_FX(damage, .target = mon->m_id, .x = mon->mx, .y = mon->my,
-                 .amount = tmp, .seen = canspotmon(mon));
+                 .amount = tmp, .seen = canspotmon(mon), .adtyp = damgtype + 1);
     return tmp;
 }
 

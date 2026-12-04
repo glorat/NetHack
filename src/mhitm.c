@@ -445,7 +445,8 @@ mattackm(
                      .x = mdef->mx, .y = mdef->my, .roll = dieroll,
                      .sides = 20 + i, .tohit = tmp, .hit = strike,
                      .seen = canspotmon(mdef),
-                     .ax = magr->mx, .ay = magr->my);
+                     .ax = magr->mx, .ay = magr->my,
+                     NHWEB_FX_WEAPON(mattk->aatyp == AT_WEAP ? mwep : NULL));
             /* KMH -- don't accumulate to-hit bonuses */
             if (mwep)
                 tmp -= hitval(mwep, mdef);
@@ -1086,7 +1087,8 @@ mdamagem(
     mdef->mhp -= mhm.damage;
     if (mhm.damage > 0)
         NHWEB_FX(damage, .target = mdef->m_id, .x = mdef->mx, .y = mdef->my,
-                 .amount = mhm.damage, .seen = canspotmon(mdef));
+                 .amount = mhm.damage, .seen = canspotmon(mdef),
+                 .adtyp = mattk->adtyp);
     if (mdef->mhp < 1) {
         if (m_at(mdef->mx, mdef->my) == magr) { /* see gulpmm() */
             remove_monster(mdef->mx, mdef->my);

@@ -528,7 +528,7 @@ explode(
                     if (itemdmg > 0)
                         NHWEB_FX(damage, .target = mtmp->m_id, .x = mtmp->mx,
                                  .y = mtmp->my, .amount = itemdmg,
-                                 .seen = canspotmon(mtmp));
+                                 .seen = canspotmon(mtmp), .adtyp = adtyp);
                 } else {
                     /* Call resist with 0 and do damage manually so 1) we can
                      * get out the message before doing the damage, and 2) we
@@ -559,7 +559,7 @@ explode(
                     if (mdam + itemdmg > 0)
                         NHWEB_FX(damage, .target = mtmp->m_id, .x = mtmp->mx,
                                  .y = mtmp->my, .amount = mdam + itemdmg,
-                                 .seen = canspotmon(mtmp));
+                                 .seen = canspotmon(mtmp), .adtyp = adtyp);
                 }
                 if (DEADMONSTER(mtmp)) {
                     int xkflg = ((adtyp == AD_FIRE

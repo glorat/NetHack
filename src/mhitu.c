@@ -938,7 +938,8 @@ mattacku(struct monst *mtmp)
                     NHWEB_FX(attack, .attacker = mtmp->m_id, .x = u.ux,
                              .y = u.uy, .roll = j, .sides = 20 + i,
                              .tohit = tmp, .hit = tmp > j, .seen = TRUE,
-                             .ax = mtmp->mx, .ay = mtmp->my);
+                             .ax = mtmp->mx, .ay = mtmp->my,
+                             NHWEB_FX_WEAPON(mon_currwep));
                     if (tmp > j)
                         sum[i] = hitmu(mtmp, mattk);
                     else

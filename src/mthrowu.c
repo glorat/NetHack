@@ -109,7 +109,8 @@ thitu(
              .x = u.ux, .y = u.uy, .roll = dieroll, .sides = 20,
              .tohit = u.uac + tlev, .hit = dieroll < u.uac + tlev,
              .seen = TRUE, .ax = gm.marcher ? gm.marcher->mx : 0,
-             .ay = gm.marcher ? gm.marcher->my : 0, .ranged = TRUE);
+             .ay = gm.marcher ? gm.marcher->my : 0, .ranged = TRUE,
+             NHWEB_FX_WEAPON(obj));
     if (u.uac + tlev <= dieroll) {
         ++gm.mesg_given;
         if (Blind || !flags.verbose) {
@@ -360,7 +361,7 @@ ohitmon(
              .roll = dieroll, .sides = 20, .tohit = tmp + 1,
              .hit = dieroll <= tmp, .seen = canspotmon(mtmp),
              .ax = gm.marcher ? gm.marcher->mx : 0,
-             .ay = gm.marcher ? gm.marcher->my : 0, .ranged = TRUE);
+             .ay = gm.marcher ? gm.marcher->my : 0, .ranged = TRUE, NHWEB_FX_WEAPON(otmp));
     if (tmp < dieroll) {
         if (!ismimic) {
             if (vis)
@@ -607,6 +608,12 @@ m_throw(
     gb.bhitpos.x = x;
     gb.bhitpos.y = y;
     gn.notonhead = FALSE; /* reset potentially stale value */
+    NHWEB_FX(launch, .thrower = mon->m_id, .x = mon->mx, .y = mon->my,
+             NHWEB_FX_WEAPON(obj),
+             .launcher = MON_WEP(mon) && ammo_and_launcher(obj, MON_WEP(mon))
+                             ? (int) objects[MON_WEP(mon)->otyp].oc_skill : 0,
+             .weight = (int) objects[obj->otyp].oc_weight,
+             .seen = canseemon(mon));
 
     if (obj->quan == 1L) {
         /*

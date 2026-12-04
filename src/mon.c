@@ -3111,7 +3111,9 @@ mondead(struct monst *mtmp)
         return;
 
     NHWEB_FX(death, .mon = mtmp->m_id, .species = monsndx(mtmp->data),
-             .x = mtmp->mx, .y = mtmp->my, .seen = canspotmon(mtmp));
+             .x = mtmp->mx, .y = mtmp->my, .seen = canspotmon(mtmp),
+             .mclass = def_monsyms[(int) mtmp->data->mlet].sym,
+             .size = mtmp->data->msize);
     mptr = mtmp->data; /* save this for m_detach() */
     /* restore chameleon, lycanthropes to true form at death */
     if (ismnum(mtmp->cham)) {

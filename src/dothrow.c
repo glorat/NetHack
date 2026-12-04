@@ -1524,6 +1524,10 @@ throwit(
             tethered_weapon = (arw && arw->tethered && (wep_mask & W_WEP) != 0);
 
     gn.notonhead = FALSE; /* reset potentially stale value */
+    NHWEB_FX(launch, .x = u.ux, .y = u.uy, NHWEB_FX_WEAPON(obj),
+             .launcher = ammo_and_launcher(obj, uwep)
+                             ? (int) objects[uwep->otyp].oc_skill : 0,
+             .weight = (int) objects[obj->otyp].oc_weight, .seen = TRUE);
     if ((obj->cursed || obj->greased) && (u.dx || u.dy) && !rn2(7)) {
         boolean slipok = TRUE;
 
@@ -2194,7 +2198,7 @@ thitmonst(
         NHWEB_FX(attack, .defender = mon->m_id, .x = mon->mx, .y = mon->my,
                  .roll = dieroll, .sides = 20, .tohit = tmp + 1,
                  .hit = tmp >= dieroll, .seen = TRUE,
-                 .ax = u.ux, .ay = u.uy, .ranged = TRUE);
+                 .ax = u.ux, .ay = u.uy, .ranged = TRUE, NHWEB_FX_WEAPON(obj));
         if (tmp >= dieroll) {
             boolean wasthrown = (gt.thrownobj != 0),
                     /* remember weapon attribute; hmon() might destroy obj */

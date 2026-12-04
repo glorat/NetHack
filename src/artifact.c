@@ -1489,6 +1489,11 @@ artifact_hit(
                                 ? "vaporizes part of"
                                 : "burns",
                       hittee, !gs.spec_dbon_applies ? '.' : '!');
+        if (gs.spec_dbon_applies)
+            NHWEB_FX(weapon_effect, .target = youdefend ? 0 : mdef->m_id,
+                     .x = youdefend ? u.ux : mdef->mx,
+                     .y = youdefend ? u.uy : mdef->my, .adtyp = AD_FIRE,
+                     .seen = youdefend || canspotmon(mdef));
         if (!rn2(4)) {
             int itemdmg = destroy_items(mdef, AD_FIRE, *dmgptr);
             if (!youdefend)
@@ -1504,6 +1509,11 @@ artifact_hit(
             pline_The("ice-cold blade %s %s%c",
                       !gs.spec_dbon_applies ? "hits" : "freezes", hittee,
                       !gs.spec_dbon_applies ? '.' : '!');
+        if (gs.spec_dbon_applies)
+            NHWEB_FX(weapon_effect, .target = youdefend ? 0 : mdef->m_id,
+                     .x = youdefend ? u.ux : mdef->mx,
+                     .y = youdefend ? u.uy : mdef->my, .adtyp = AD_COLD,
+                     .seen = youdefend || canspotmon(mdef));
         if (!rn2(4)) {
             int itemdmg = destroy_items(mdef, AD_COLD, *dmgptr);
             if (!youdefend)
@@ -1516,8 +1526,13 @@ artifact_hit(
             pline_The("massive hammer hits%s %s%c",
                       !gs.spec_dbon_applies ? "" : "!  Lightning strikes",
                       hittee, !gs.spec_dbon_applies ? '.' : '!');
-        if (gs.spec_dbon_applies)
+        if (gs.spec_dbon_applies) {
+            NHWEB_FX(weapon_effect, .target = youdefend ? 0 : mdef->m_id,
+                     .x = youdefend ? u.ux : mdef->mx,
+                     .y = youdefend ? u.uy : mdef->my, .adtyp = AD_ELEC,
+                     .seen = youdefend || canspotmon(mdef));
             wake_nearto(mdef->mx, mdef->my, 4 * 4);
+        }
         if (!rn2(5)) {
             int itemdmg = destroy_items(mdef, AD_ELEC, *dmgptr);
             if (!youdefend)
@@ -1532,6 +1547,11 @@ artifact_hit(
                           ? ""
                           : "!  A hail of magic missiles strikes",
                       hittee, !gs.spec_dbon_applies ? '.' : '!');
+        if (gs.spec_dbon_applies)
+            NHWEB_FX(weapon_effect, .target = youdefend ? 0 : mdef->m_id,
+                     .x = youdefend ? u.ux : mdef->mx,
+                     .y = youdefend ? u.uy : mdef->my, .adtyp = AD_MAGM,
+                     .seen = youdefend || canspotmon(mdef));
         return realizes_damage;
     }
 
@@ -1647,6 +1667,11 @@ artifact_hit(
         /* some non-living creatures (golems, vortices) are vulnerable to
            life drain effects so can get "<Arti> draws the <life>" feedback */
         const char *life = nonliving(mdef->data) ? "animating force" : "life";
+
+        NHWEB_FX(weapon_effect, .target = youdefend ? 0 : mdef->m_id,
+                 .x = youdefend ? u.ux : mdef->mx,
+                 .y = youdefend ? u.uy : mdef->my, .adtyp = AD_DRLI,
+                 .seen = youdefend || canspotmon(mdef));
 
         if (!youdefend) {
             int m_lev = (int) mdef->m_lev, /* will be 0 for 1d4 mon */

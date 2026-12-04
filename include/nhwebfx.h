@@ -22,11 +22,19 @@
  * attack: a to-hit roll against the creature at x, y; it hits when
  *   roll < tohit, or regardless when engulfed, so hit is the outcome;
  *   seen if the hero attacked or could spot the defender; ax, ay is the
- *   attacker's square, 0 if not known, and ranged a missile's.
- * damage: the creature at x, y lost amount hit points; seen if the hero
- *   could spot it.
- * death: a monster died, after any life-saving; seen if the hero could spot
- *   it.
+ *   attacker's square, 0 if not known, and ranged a missile's.  weapon is
+ *   the weapon or missile's otyp, 0 for none; skill its objects[] oc_skill
+ *   (negative for ammunition and missiles) and wclass its class's symbol
+ *   character; bare if the hero, unpolymorphed, struck with no weapon.
+ * damage: the creature at x, y lost amount hit points, of damage type
+ *   adtyp (AD_PHYS if plain or not known); seen if the hero could spot it.
+ * death: a monster died, after any life-saving; mclass is its class's
+ *   symbol character and size its msize; seen if the hero could spot it.
+ * weapon_effect: a weapon's special effect of damage type adtyp landed on
+ *   the creature at x, y, unresisted, such as Fire Brand burning.
+ * launch: the creature at x, y threw or fired weapon (as for attack);
+ *   launcher is the oc_skill of the launcher it was fired from, 0 if thrown
+ *   by hand, and weight its weight.
  * sound_effect, sound_achievement, sound_notes: the core's sounds, as
  *   nhwebsound.c passes them on; nhweb_sound_names() names the effect and
  *   sa2 numbers.  notes holds up to ten notes, three bits each
@@ -39,11 +47,17 @@
 #define NHWEB_FX_EVENTS(E, F) \
     E(attack, F(attacker, mon) F(defender, mon) F(x, coord) F(y, coord) \
               F(roll, int) F(sides, int) F(tohit, int) F(hit, bool) \
-              F(seen, bool) F(ax, coord) F(ay, coord) F(ranged, bool)) \
+              F(seen, bool) F(ax, coord) F(ay, coord) F(ranged, bool) \
+              F(weapon, int) F(skill, int) F(wclass, int) F(bare, bool)) \
     E(damage, F(target, mon) F(x, coord) F(y, coord) F(amount, int) \
-              F(seen, bool)) \
+              F(seen, bool) F(adtyp, int)) \
     E(death, F(mon, mon) F(species, species) F(x, coord) F(y, coord) \
-             F(seen, bool)) \
+             F(seen, bool) F(mclass, int) F(size, int)) \
+    E(weapon_effect, F(target, mon) F(x, coord) F(y, coord) F(adtyp, int) \
+                     F(seen, bool)) \
+    E(launch, F(thrower, mon) F(x, coord) F(y, coord) F(weapon, int) \
+              F(skill, int) F(wclass, int) F(launcher, int) \
+              F(weight, int) F(seen, bool)) \
     E(sound_effect, F(effect, int) F(volume, int)) \
     E(sound_achievement, F(achievement, int) F(sa2, int) F(value, int)) \
     E(sound_notes, F(instrument, int) F(notes, int) F(volume, int))
@@ -69,6 +83,11 @@ extern void nhweb_fx_flush(void);
 
 /* NHWEB_FX(attack, .attacker = mtmp->m_id, .roll = j, ...); fields left
    out are 0 */
+/* the weapon, skill and wclass fields for a weapon or missile, or none */
+#define NHWEB_FX_WEAPON(o)                                                \
+    .weapon = (o) ? (int) (o)->otyp : 0,                                  \
+    .skill = (o) ? (int) objects[(o)->otyp].oc_skill : 0,                 \
+    .wclass = (o) ? (int) def_oc_syms[(int) (o)->oclass].sym : 0
 #define NHWEB_FX(name, ...) \
     nhweb_fx_raise(NHWEB_FX_##name,                                       \
                    (const int *) &(const struct nhweb_fx_##name) {        \
