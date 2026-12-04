@@ -1225,8 +1225,10 @@ hitmu(struct monst *mtmp, struct attack *mattk)
     (void) mhitm_knockback(mtmp, &gy.youmonst, mattk, &mhm.hitflags,
                            (MON_WEP(mtmp) != 0));
 
-    if (mhm.done)
+    if (mhm.done) {
+        NHWEB_FX_HERO_ADTYP(AD_PHYS);
         return mhm.hitflags;
+    }
 
     if ((Upolyd ? u.mh : u.uhp) < 1) {
         /* already dead? call rehumanize() or done_in_by() as appropriate */
@@ -1295,6 +1297,7 @@ hitmu(struct monst *mtmp, struct attack *mattk)
     else
         res = M_ATTK_HIT;
     stop_occupation();
+    NHWEB_FX_HERO_ADTYP(AD_PHYS);
     return res;
 }
 

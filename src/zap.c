@@ -4596,6 +4596,7 @@ zhitu(
             dam = (dam + 1) / 2;
         losehp(dam, kbuf, KILLED_BY_AN);
     }
+    NHWEB_FX_HERO_ADTYP(AD_PHYS);
     return;
 }
 
