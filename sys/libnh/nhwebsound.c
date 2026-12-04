@@ -105,3 +105,83 @@ nhweb_sound_names(void)
     }
     return names;
 }
+
+EMSCRIPTEN_KEEPALIVE const char *nhweb_place(void);
+
+/* Gehennom's mazes by their terrain: mostly ice, mostly water, walled with
+   iron bars, or fire; worked out once per level */
+staticfn const char *
+nhweb_gehennom_place(void)
+{
+    static d_level seen;
+    static const char *place;
+    int x, y, ice = 0, water = 0, bars = 0;
+
+    if (place && on_level(&seen, &u.uz))
+        return place;
+    for (x = 1; x < COLNO; x++)
+        for (y = 0; y < ROWNO; y++) {
+            int typ = levl[x][y].typ;
+
+            if (typ == ICE)
+                ice++;
+            else if (IS_POOL(typ) || typ == WATER)
+                water++;
+            else if (typ == IRONBARS)
+                bars++;
+        }
+    place = (ice >= 80 && ice >= water) ? "gehennom_ice"
+            : (water >= 80)             ? "gehennom_water"
+            : (bars >= 30)              ? "gehennom_bars"
+                                        : "gehennom";
+    seen = u.uz;
+    return place;
+}
+
+/* the kind of place the hero is in, for sounds that belong to it; empty
+   before the game has a level */
+const char *
+nhweb_place(void)
+{
+    d_level *z = &u.uz;
+
+    if (!z->dlevel)
+        return "";
+    if (Is_astralevel(z))
+        return "astral";
+    if (Is_earthlevel(z))
+        return "earth";
+    if (Is_airlevel(z))
+        return "air";
+    if (Is_firelevel(z))
+        return "fire";
+    if (Is_waterlevel(z))
+        return "water";
+    if (isok(u.ux, u.uy) && In_W_tower(u.ux, u.uy, z))
+        return "wizard_tower";
+    if (In_V_tower(z))
+        return "vlad_tower";
+    if (Is_valley(z))
+        return "valley";
+    if (Is_sanctum(z))
+        return "sanctum";
+    if (In_hell(z))
+        return nhweb_gehennom_place();
+    if (Is_stronghold(z))
+        return "castle";
+    if (Is_medusa_level(z))
+        return "medusa";
+    if (Is_knox(z))
+        return "ludios";
+    if (In_quest(z))
+        return Is_qstart(z) ? "quest_home" : "quest";
+    if (In_sokoban(z))
+        return "sokoban";
+    if (In_mines(z))
+        return Is_mineend_level(z) ? "mines_end"
+               : svl.level.flags.has_town ? "minetown"
+                                          : "mines";
+    if (Is_oracle_level(z))
+        return "oracle";
+    return "dungeon";
+}
